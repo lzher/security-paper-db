@@ -83,7 +83,7 @@
   {
     "title": "A Single Glance Is Better Than Words: Vision-Guided Targeted Concept Erasing",
     "author": "Zhang, Yuyang and Sun, Yuxiang and Liang, Ke and Li, Junlin and Chen, Kangjie and Wang, Run",
-    "abstract": "无摘要",
+    "abstract": "Text-to-image (T2I) models can synthesize high-fidelity images that closely follow natural-language prompts, but they also pose serious safety risks by enabling the generation of sexually explicit content that is inappropriate in many real-world contexts, such as public or workplace settings. Despite prior efforts to erase or suppress such inappropriate concepts in T2I models, they often leave substantial residual inappropriate content after erasure. Based on our empirical analysis, we attribute this gap to a mismatch between concepts specified in natural language and the internal concept representations the model relies on during image synthesis. This can cause erasure efforts to not always align well with how visual content is realized in practice. To address this gap, we move beyond using natural-language descriptions to define concepts and erasure targets, instead grounding concepts in visual patterns and identifying erasure targets through internal generative signals. Building on this idea, we propose Erasing the Ineffable (ETI), a vision-guided concept erasure framework that derives erasure targets from few-shot visual exemplars and suppresses the corresponding visual patterns while preserving unrelated concepts and generation quality. ETI connects visual supervision to concept erasure through internal attention mechanisms, enabling a prompt-agnostic process for targeted concept erasure. Extensive experiments demonstrate that ETI achieves strong performance for NSFW concept erasure, attaining an erasure success rate of 98.73%, while preserving visual quality, with an increase of less than 0.14 in FID, significantly outperforming competitive baselines. ETI further enhances robustness under adversarial settings by reducing the attack success rate by an average of 38.73% relative to baselines. Moreover, ETI achieves erasure success rates of 98.33% on custom concepts, with particularly strong improvements over baselines on artistic styles whose textual specification is often ambiguous. ETI is also adaptable to advanced architectures such as FLUX via architecture-specific signals.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3832589",
@@ -128,7 +128,7 @@
   {
     "title": "Diagnosing Programmable Data Plane Attacks with Provenance Observability",
     "author": "Saharia, Dhiraj and Gehani, Ashish and Yegneswaran, Vinod and Ujcich, Benjamin E.",
-    "abstract": "无摘要",
+    "abstract": "The decoupling of the control and data planes in software-defined networking (SDN) has enabled flexible and high-performance network designs. At the same time, advances in data-plane programmability—most notably through languages such as P4—allow complex, stateful network functions to execute directly in the data plane. While powerful, this shift introduces new security risks: data-plane programs can make routing and policy decisions independently of centralized controllers, evading traditional monitoring, auditing, and analysis tools. These decisions may also have delayed or systemic effects on network behavior, without a clear record of how they were produced. To address these limitations, we present ProvP4, a provenance-based cross-plane observer designed to observe and analyze stateful data plane attacks in programmable networks. ProvP4 includes a data plane provenance event collection module, a querying mechanism, and extensible analysis algorithms that collectively offer a unified view of network activities. Our evaluation demonstrates that ProvP4 imposes minimal overhead in terms of storage and performance, while significantly enhancing security analysis capabilities. We further validate ProvP4 through three case studies, highlighting its effectiveness and coverage in enabling detailed attack investigation and forensic analysis.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3832594",
@@ -164,7 +164,7 @@
   {
     "title": "DisarmRAG: Stealthy Retriever Poisoning to Disable Self-Correction in Retrieval-Augmented Generation",
     "author": "Dai, Yanbo and Ji, Zhenlan and Li, Zongjie and Li, Kuan and Wang, Shuai",
-    "abstract": "无摘要",
+    "abstract": "Retrieval-Augmented Generation (RAG) has become a standard approach for improving the reliability of large language models (LLMs). Prior work demonstrates the vulnerability of RAG systems by misleading them into generating attacker-chosen outputs through poisoning the knowledge base. However, we observe that the effectiveness of these attacks is substantially undermined in the real-world deployment, where LLMs exhibit a strong self-correction ability (SCA). This ability is typically triggered by the mainstream configuration of LLMs, indicating a substantial gap between idealized research settings and practical scenarios. To address this issue, we systematically reflect on the limitations of prior RAG attacks and introduce DisarmRAG, a novel poisoning paradigm that focuses on the retriever, instead of the conventional approach of only poisoning the knowledge base. By compromising the retriever, our method can inject arbitrary anti-SCA instructions into the context provided to LLMs, effectively suppressing the SCA and enforcing attacker-chosen outputs. In particular, we craft a novel and systematic attack framework consisting of 1) an iterative co-optimization process to ensure the effectiveness of the anti-SCA instructions and 2) a stealthy model editing technique based on contrastive learning to facilitate the delivery of the attack payload. We extensively evaluate DisarmRAG across six LLMs and three QA benchmarks, and the results, with success rates exceeding 90%, confirm its efficacy. We additionally validate the effectiveness of our attack under various detection defenses, highlighting stealthiness, which is another critical aspect to consider in real-world attacks.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3832598",
@@ -306,534 +306,12 @@
     "comment": ""
   },
   {
-    "title": "DEMO:\n                    aIRQFuzz\n                    : Directed Wireless Fuzzing Through Emulation",
-    "author": "Shang, Zewen",
-    "abstract": "We design and evaluate aIRQFuzz, an emulation-based, directed fuzzing framework that automatically discovers vulnerabilities deep within the wireless protocol implementation of bare-metal firmware. Our framework takes full control of the radio communication of microcontrollers used in a variety of Bluetooth Low Energy (BLE) and Zigbee applications, and is extensible to other wireless technologies. In particular, aIRQFuzz offers a hybrid emulation environment that connects an arbitrary software protocol stack to the radio of the firmware, thus finding bugs during the emulated communication and without requiring detailed models of the radio peripheral. To this day, aIRQFuzz has found 21 new crashes (three CVEs already assigned), with a total of 22 crashes in the BLE implementation of Zephyr OS across multiple versions and 7 crashes in Zephyr/Nordic Zigbee implementation.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846401",
-    "comment": ""
-  },
-  {
-    "title": "DEMO: SemCRS: Streamlining Vulnerability Discovery and Patching with LLMs",
-    "author": "Nong, Yu and Cai, Haipeng",
-    "abstract": "Finding software vulnerabilities and fixing them without human intervention is a long-standing goal of security research. We present SemCRS, an autonomous Semantics-guided Cyber Reasoning System that, given a program, its fuzzing harness, and a set of target sanitizer classes, discovers a vulnerable function, generates a proof-ofvulnerability (PoV) input, validates it against a runtime sanitizer, and generates a patch that blocks the validated PoV while the program's available functional tests continue to pass. SemCRS pairs large language model (LLM) reasoning with lightweight program analysis and closes the loop: every candidate PoV is executed under the real sanitizer before anything is reported, turning imprecise LLM judgments into verifiable results. The pipeline runs from one command, yet every stage remains inspectable. We demonstrate SemCRS on a compact program and report four runs on programs of up to 6,172 functions. Our artifact including source code and a video walkthrough is at https://github.com/SRestLabUB/SemCRS.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846402",
-    "comment": ""
-  },
-  {
-    "title": "DEMO: A Tool with Multi-modal Input for Generating Bespoke ABAC Datasets",
-    "author": "Jha, Saket and Yelisetty, Karthikeya S M and Sathya, Singabattu and Sural, Shamik",
-    "abstract": "Recent advances in research on Attribute-based Access Control (ABAC) has led to the development of several ingenious methods for representing and enforcing organizational security policies. However, so far little effort has been spent towards building a tool for generating large-scale synthetic datasets that can be used to test the developed ABAC systems. In this paper, we address this shortcoming by building MuSimA - a web-based tool for generating ABAC datasets with user-specified probability distributions of attribute values. It supports multi-modal input, i.e., users can provide specifications either as a structured JSON file or as a combination of a minimal JSON along with hand-drawn distribution sketches. In the latter case, a Large Language Model is used to automatically extract appropriate distribution parameters from the sketches. The generated synthetic ABAC data matching the input specifications can be downloaded by the user. For studying scalability of algorithms and methods related to ABAC, data can be generated for varying sizes and complexities. We make MuSimA freely available for use by the research community.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846403",
-    "comment": ""
-  },
-  {
-    "title": "DEMO: GPM: An Open Platform for GitHub-Popularity-Based CVE Prioritization",
-    "author": "Akhoundali, Jafar and Rietveld, Kristian and Gadyatskaya, Olga",
-    "abstract": "Today, defenders must quickly triage hundreds of newly published CVEs, and existing prioritization signals (the CVSS, EPSS, KEV lists) are either manually curated, delayed, or not fully transparent. In this work, we demonstrate the GPM platform, a free, open web platform that prioritizes CVEs using the GitHub Popularity Metric : a transparent, publicly reproducible score derived from real developer engagement (stars, forks, and unique users) with exploit proof-of-concept repositories on GitHub. Platform users can search any CVE, inspect its GPM trend and percentile rank, and compare it side by side against the CVSS, EPSS, and KEV status through an interactive dashboard. We also showcase concrete cases where the GPM surfaced actively exploited CVEs days to weeks before they appeared in CISA KEV or were even assigned a ''PUBLISHED'' status by MITRE.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846404",
-    "comment": ""
-  },
-  {
-    "title": "DEMO: End-to-End Privacy-Preserving LLM Inference: Linearity-Based Attention–FFN Split with Additive Masking over Two Cloud GPU Nodes",
-    "author": "Kim, Jihun",
-    "abstract": "Cloud LLM services require users to transmit prompts in plaintext to the provider—an unacceptable structural risk for R&D, legal, medical, financial, and defense industries—while running an open-weight model on-premises removes the risk, running a frontier model (700B+ parameters) on-premises is prohibitively expensive. We demonstrate a deployed system that delivers on-premises-level confidentiality while running in the cloud, without trusted hardware on the inference path. Each transformer layer is split by linearity: attention and all non-linear operations run on a client-owned edge node, while the feed-forward (FFN) linear matrix multiplications run on the provider's server. Every activation crossing the boundary is masked by additive noise drawn from a secret auxiliary-vector pool held only by the edge; because the FFN is linear, the edge recovers the exact result. The edge reuses this pool across tokens—masking each activation with a fresh random subset-sum—and continuously refreshes it at near-zero cost, avoiding the exhaustion that one-time masking faces as its supply of precomputed (s, Ws) pairs is consumed. The server is fully stateless—no KV cache—so one server serves many edges, its memory independent of the user count. We have run the system end-to-end across two cloud GPU nodes on a 119B open-weight MoE model at batch sizes 1 to 120; the live demonstration serves it at interactive rates and shows, on the wire, that only masked activations cross the boundary.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846405",
-    "comment": ""
-  },
-  {
-    "title": "DEMO: 5G SA Roaming Testbed for Security Evaluations",
-    "author": "Zeidler, Oliver and Azzouzi, Wassim and Günes, Mert and Haider, Valentin Thomas and Kellerer, Wolfgang",
-    "abstract": "5G Standalone (SA) roaming enables global connectivity, but exposes inter-operator control- and user-plane interfaces to additional security and performance challenges. Building on our previous demonstration of post-quantum cryptography (PQC)-enabled IPsec protection for the N9 user-plane interface, this extended demo presents a configurable 5G SA roaming testbed for evaluating secure roaming under realistic network conditions. The platform combines Dockerized Open5GS core networks, PacketRusher-based UE/RAN emulation, configurable roaming modes, IPsec with classical and PQC, TLS-protected control-plane communication, delay injection, and web-based measurements. A WebUI allows attendees to configure experiments, observe registration and PDU session establishment times, evaluate ping, iperf, file and webpage downloads, and generate publication-quality plots directly from measurement results. We provide our testbed as open source software to the community: https://github.com/tum-lkn/LKN5G_Roaming_Testbed",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846406",
-    "comment": ""
-  },
-  {
-    "title": "DEMO: Towards Compliance Monitoring Across All Layers of Heterogeneous Software Products with CONFIRMATE",
-    "author": "Binder, Andreas M. and Banse, Christian and Shala, Leutrim and Küchler, Alexander and Kunz, Immanuel and Kaul, Maximilian and Weiss, Konrad",
-    "abstract": "The EU Cyber Resilience Act (CRA) requires conformity assessments for all products with digital elements. These products with digital elements are inherently heterogeneous and existing compliance check tooling addresses only isolated layers, leaving no holistic approach for continuous compliance monitoring. To address this gap, we present CONFIRMATE, an integrated framework that harmonizes evidence from cloud, code, and document collectors into a common, ontology-backed data model and assesses it against metrics aligned with the CRA's essential requirements. Additionally, the framework reuses the same evidence base to auto-generate CRA technical documentation. During the demo, attendees interact with a live CONFIRMATE instance and follow the complete assessment workflow for a sample product. With this demo, we want to encourage further discussion about the risk-based prioritization of compliance checks and invite for further collaboration.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846407",
-    "comment": ""
-  },
-  {
     "title": "ACM CCS Young Scholars Development Program",
     "author": "Li, Fengjun and Lindorfer, Martina and Durak, F. Betül",
     "abstract": "This document reports on the second edition of the ACM CCS Young Scholars Development Program (YSDP), held as part of the main program of ACM CCS 2026. YSDP supports early-career researchers in the computer security community through keynote talks, a panel, and breakout discussions organized by career stage. The theme of this edition is doing research with integrity in the age of AI. We use the theme to ask a concrete question: when AI systems take part in how we read, write, and review security research, how much weight should a researcher put on an output that they cannot check? We received 53 YSDP applications and supported 17 participants. In this report, we describe the coordination timeline, the changes we made in response to the feedback from the first edition, the program we assembled, and the questions we leave open for the next one.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3846408",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Cross-Language Differential Testing of YAML Parsers",
-    "author": "Rossel, Jost and Albrecht, Siegfried and Somorovsky, Juraj",
-    "abstract": "YAML parsers are widely deployed in security-critical infrastructure yet differ substantially in how they interpret edge cases, creating exploitable inconsistencies across language ecosystems. We present a systematic differential testing study of 16 YAML parsers across 10 programming languages. We use a Docker-based testing framework with automated test generation and evaluate three semantic comparison strategies: ensemble majority voting among canonical parsers, sentence transformer (SBERT) embeddings, and LLM reasoning. The ensemble approach is the only viable strategy, but it suffers from failures in normalization and a lack of parsers supporting canonical YAML. ML-based approaches prove insufficient for structured serialization comparison. We outline a query-based comparison direction as future work.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846409",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Neurotechnology and Privacy: Understanding User Perspectives on Brain-Computer Interface Data Collection and Use",
-    "author": "Susewind, Vanessa and Feldmann, Sven and Kablo, Emiram and Arias-Cabarcos, Patricia",
-    "abstract": "Brain-computer interfaces (BCIs) collect brain signals that may expose highly sensitive information, including mental health, cognitive states, and emotional responses. As brain scanning moves from strongly regulated medical environments into consumer markets (e.g., wellness and entertainment), protecting neural data privacy becomes a priority. As these protections should account for actual users' concerns, we conducted a study with BCI users (n=57) using the Contextual Integrity framework to assess the acceptability of different brain data sharing scenarios. We find that BCI users' attitudes are more nuanced and often more permissive than those observed in the general public. The study confirms established trust in medical professionals and academic researchers but also underlines the necessity of robust consent mechanisms and transparent data handling practices to facilitate trust and acceptance.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846410",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: ROS2Pot: An Agentic Honeypot for Proactive Defense Against LLM Agents in ROS 2/DDS Systems",
-    "author": "Zheng, Yucheng and Li, Jing and Yau, Wei-Chuen",
-    "abstract": "ROS 2 and its underlying Data Distribution Service (DDS) middleware and Real-Time Publish-Subscribe (RTPS) wire protocol have become a high-value attack surface for safety-critical robotic systems. Meanwhile, large language model (LLM) driven agents are reshaping the attacker profile from human penetration testers into autonomous entities capable of multi-step intrusion—yet these agents' own architectural weaknesses open paths for defensive counteraction. To date, no agentic honeypot has been built on ROS 2 to counter LLM-driven adversaries. We present ROS2Pot, whose contributions are threefold. (i) To our knowledge, it is the first publicly described interactive ROS 2 honeypot, built on rclpy atop Fast-DDS and combining rosbag replay with on-demand PyBullet physics simulation to deliver both high interaction and DDS-observable physical fidelity. (ii) To our knowledge it is also the first to cast LLM-driven agents as the explicit adversary class in ROS 2 robotic systems, mapping the systematized LLM-agent weaknesses of Ayzenshteyn et al. [1] onto concrete exploitation points in the ROS 2 attack surface. (iii) It introduces an agent-versus-agent paradigm in which the honeypot itself runs as an LLM agent and weaponizes two of these weaknesses into ROS 2-native deception primitives. Evaluation against five LLM-driven red-team agents spans three levels. At the protocol level, introspection responses are byte-identical to those of a real reference. At the physical level, the honeypot remains operationally indistinguishable from the reference under the injected control commands we replay. At the counteraction level, a two-stage trap confirms an LLM attacker through an invisible honeytoken and then elicits its operational objective by reverse prompt injection, with susceptibility varying sharply by model and objective and a measurable detect-but-not-extract funnel.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846411",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Breaking Biometric Permanence: Towards Revocable Optical Fingerprints for Mobile Authentication",
-    "author": "Fynn, Hasky and Acikbas, Deniz and Zhang, Xiao",
-    "abstract": "Mobile authentication is key to protecting personal data and mobile services, yet current methods remain vulnerable to observation, replay, and digital cloning. Biometrics offer stronger security, but unlike secrets, they cannot be revoked or reissued once compromised. We present a low-cost passive authentication framework that introduces layered transparent tape and polarizer films as an optical credential for mobile authentication. We implement a physical unclonable function, where fabrication-level randomness in tape thickness, orientation, stacking order, and local defects produces user-specific color-texture signatures. Our fully on-device sensing pipeline combines a lightweight detector for localizing the pattern tag with a hybrid embedding model for encoding the localized optical response. In a proof-of-concept evaluation on commodity phones, the system supports multiple non-confusable credentials from a single physical tag, achieves 0% false acceptance and false rejection on successful genuine comparisons at a 0.70 operating threshold, and averages 285.37\\,ms authentication latency.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846412",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: A Kinematic Root of Trust for Laser-Linked Satellites: Authentication via Delta-v Bounds over Time",
-    "author": "Birkel, Leon and Hamad, Mohammad and Steinhorst, Sebastian",
-    "abstract": "The security of Optical Inter-Satellite Links (OISLs) rests on secret keys, a single point of failure. We ask what authentication anchor remains when every key leaks. The answer is the orbit itself. Reading, injecting, or modifying a laser crosslink requires physical presence inside a small attack zone. Every such seat lies off all natural orbits, so holding it burns fuel at a fixed rate. We price every attack in ? v, the velocity change a maneuver requires, paid in propellant from a fixed onboard supply. Assuming a monitored exclusion region around each terminal, our protocol tightens the attack zones and requires frequent active participation, turning this rate into a bill that grows over time. After a year, persistent impersonation costs 4 to 12 km/s of ?v, more than any spacecraft carries, while the defender spends a fraction of a percent of bandwidth. The physical ?v bound does not rely on computational hardness. Our preliminary results establish the feasibility of this approach under a single-attacker model and identify collusion resistance, operator authentication, and exclusion-zone enforcement as the main open challenges.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846413",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: UniAlert: Cost-Efficient Unified Representation of Multi-Source Heterogeneous Alert Logs with LLMs",
-    "author": "Wang, Xingyue and Cao, Jiahao and Xie, Renjie and Ding, Haoyang and Shu, Zhan and Cheng, Guang and Xu, Mingwei",
-    "abstract": "Multi-zone IDS deployments improve detection coverage but also introduce large volumes of heterogeneous alerts generated by diverse IDS platforms. Existing alert denoising methods are not readily applicable to such alerts, as they typically assume a unified schema and consistent field semantics. Alert normalization approaches partially mitigate this issue by leveraging manually crafted prior knowledge. However, constructing and maintaining such knowledge requires substantial expert effort and limits their adaptability to evolving log schemas. To address these challenges, we present UniAlert, an LLM-based system for accurate and cost-efficient unified representation of alert logs. UniAlert extracts field-level context from log trees to constrain LLM reasoning and improve field mapping accuracy. It further uses incremental field-mapping templates and selectively invokes LLMs only for unseen log formats or template updates, significantly reducing token cost. Preliminary results show that, compared with state-of-the-art methods, UniAlert improves field-mapping F1 by 20.06%-57.78% while reducing token consumption by 98.69% compared with LLM-only.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846414",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: LHPD: LLM-Based Heuristic Pre-Training for Malware Detection",
-    "author": "Zhan, Tianshuai and Yan, Pei and Huang, Jiwu",
-    "abstract": "Malware sandboxes produce rich behavioral reports, yet these reports are lengthy, deeply nested JSON documents that defy direct analysis. In this paper, we address how general-purpose Large Language Models (LLMs) can reconstruct coherent behavioral chains of malware from such reports, and propose LHPD, a detection framework that bridges the cognitive reasoning gap between generic LLMs and expert analysis. LHPD introduces Semantics-Driven Feature Reconstruction (SDFR) to reorganize raw JSON reports into four complementary semantic dimensions—signatures, PE metadata, the import address table, and time-ordered API sequences—reducing structural noise while preserving causal links between high-level alerts and low-level traces. A Heuristic-Based Fine-Tuning Strategy (HBFS) then progressively aligns models with curated security heuristics before refining them on the reconstructed corpus. On a CAPE-based dataset of 13,623 reports, the LHPD-tuned Qwen3-32B attains 94.87% accuracy, surpassing both dedicated detectors and generic LLMs, and remains robust under few-shot settings.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846415",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: A Preliminary Study of LLM Distillation Inference",
-    "author": "Chen, Edward and Du, Yuntao",
-    "abstract": "Unauthorized model distillation, in which a model is trained on the outputs of a proprietary large language model (LLM), is a growing threat to model providers. We study distillation inference: determining whether a suspect model was distilled from another model or trained independently. We formulate this problem as a hypothesis test and estimate the behavior expected under each hypothesis by training shadow models: distilled shadow models learn from the teacher's reasoning traces, whereas independent shadow models learn only from reference answers. The auditor measures how closely each model predicts the teacher's reasoning outputs and then uses the shadow models to convert the suspect's score into a calibrated p-value. In a preliminary study using Qwen2.5-7B as the teacher and Llama-3.2-3B for the suspects, our test achieves a true positive rate of 1.0 at a significance level of 0.02. These results demonstrate the feasibility of using distillation inference to detect distillation attacks.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846416",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Training-Free Black-Box Attacks on Image Forensic Systems",
-    "author": "Mo, Xianbo and Wei, Yifu and Peng, Rongxuan and Tan, Shunquan and Huang, Jiwu",
-    "abstract": "无摘要",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846417",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Not Flagged Is Not Licit: False-Clearance Feedback Contamination in Chemical-Declaration Screening",
-    "author": "Yang, Sheng-Fang and Li, Cheng-Te",
-    "abstract": "Machine-learning screening can prioritize scarce food-factory inspections, yet a convenient feedback rule can convert a transient prediction mistake into persistent training-data corruption: factories predicted as non-illicit are stored as negative examples without independent verification. This promotion of model output to trusted label violates a security-critical provenance boundary, even without an attacker gaining training access. We audit the failure through paired factory-level replays on an inspection-linked chemical-declaration cohort. Matched update policies and representative classifiers separate ordinary updating effects, wrong-label harm, and the distinct impact of model-selected errors on subsequent inspection ranking. Empirical results show that false clearances routinely contaminate retraining and that errors selected from the model's own blind spots are more damaging than comparable random corruption. Thus, high apparent pseudo-label accuracy does not imply safe feedback. A non-flag is an action decision, not verified evidence; its provenance must survive retraining.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846418",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Towards Closing the Video-Fingerprinting Loophole",
-    "author": "Mansour Bahar, Atmane Ayoub and Ananthanarayanan, Rajalakshmi and Duvignau, Romaric",
-    "abstract": "Video fingerprinting attacks exploit the deterministic burst patterns produced by Adaptive Bitrate (ABR) streaming protocols such as MPEG-DASH to identify which video a user is watching, even when traffic is TLS-encrypted. Building on prior video-identification attacks, Björklund and Duvignau recently demonstrated that this privacy leak can be exploited at scale, fingerprinting entire streaming service libraries (over 240,000 videos) with more than 99.5% accuracy in real time, even against victims using VPNs. The few existing defenses address this threat with varying success and at significant cost of bandwidth overhead. In contrast, we present in this work three complementary client-side mitigation strategies that obfuscate the observable fingerprint at the application layer with 0-6.25% bandwidth overhead, grounded in formal analysis of the fingerprint space each strategy induces. We implement our mitigations as installable plug-ins for both dash.js and Shaka Player, requiring no server-side modifications. Preliminary evaluation against the state-of-the-art attack on a dataset of 50 videos shows that our mitigations drop its accuracy to 0%.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846419",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Deviation-Aware Stateful Local Privacy for Evolving Numerical Data",
-    "author": "Jayawardana, Sandaru and Ding, Ming and Thilakarathna, Kanchana",
-    "abstract": "Repeated collection of evolving numerical data can reveal additional information over time due to temporal correlation. We propose a deviation-aware stateful mechanism that coordinates consecutive releases using Local Differential Privacy randomizers. The mechanism probabilistically reuses the previous privatized output based on the overlap between consecutive reporting distributions, and preserves each report's baseline marginal distribution. We evaluate utility using mean squared error (MSE) and incremental disclosure using conditional mutual information. Preliminary results on electricity meter data show that increasing coordination reduces incremental disclosure while maintaining comparable per-report MSE. At moderate-to-high coordination levels, the mechanism achieves lower incremental disclosure than independent perturbation and permanent memoization.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846420",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Robust Encrypted Traffic Classification under Cross-Scenario Shift",
-    "author": "Li, Wenhao and Zhang, Haodi and Chen, Jie and Wang, Shuai and Jin, Huamin and Li, Zhaoxuan",
-    "abstract": "Encrypted traffic classification is crucial for network monitoring when payload inspection is unavailable. However, many payload-agnostic classifiers degrade after deployment across different network scenarios, because packet-size and timing statistics shift while target-domain labels are unavailable. We present ShiftGuard, a compact framework for cross-scenario encrypted traffic classification. ShiftGuard learns domain-invariant per-flow representations from labeled source traffic, then performs cautious target-side graph refinement over unlabeled flows. It combines embedding similarity with short-window endpoint co-occurrence to construct a sparse temporal context graph, and applies residual graph-attention correction so that contextual evidence improves uncertain predictions without aggressively propagating errors. Experiments on CrossNet2021 show that ShiftGuard consistently outperforms representative baselines under cross-domain transfer, and an ablation study confirms that each design component contributes to overall robustness.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846421",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: The Aggregation Gap: Row-Level Security Failures in Vibe-Coded Applications",
-    "author": "Lee, Kiho",
-    "abstract": "AI vibe-coding platforms generate entire applications, but snippet-level or policy-level metrics can understate application-wide authorization exposure. Because a single anon-open rule can expose a table, even a modest policy-level anon-open rate can translate into high repository-level incidence. We measure 336,339 projects attributed to eight AI coding platforms, six of which yielded git-visible repositories for cross-platform analysis. Our execution-grounded methodology combines order-aware static analysis with a local runtime oracle that tests readability by the anon role. In a history-complete cohort of 8,641 Lovable repositories, 11.2% of read policies are anon-open and 61.2% of repositories contain at least one such policy at HEAD. Across the six generators' RLS-writing cohorts, 6.3% of all policies are anon-open, while 56.9% of repositories contain at least one such policy. Local replay confirms database-role anon-readability in 353 of 400 randomly sampled flagged Lovable repositories. Thirty of the 400 repositories return rows reconstructed from committed migration data, and 15 contain sensitive-looking values. We release rlspect, a deterministic offline commit-time checker for anon-open read policies.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846422",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Defending Against LLM-based Cyberattack Agents via Safeguard-Oriented Decoys",
-    "author": "Dif, Meryem Malak and Wagner, Eric and Lenders, Vincent",
-    "abstract": "The emergence of autonomous agents that leverage foundation Large Language Models (LLMs) to conduct cyberattacks requires new defensive approaches. This poster proposes safeguard-oriented decoys as a technique to activate LLM safeguards suppressed by attacker framing. Our preliminary results on 14 CTF challenges against 5 foundation LLMs demonstrate that safeguard-oriented decoys are effective at slowing down or even blocking attack agents.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846423",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Can Federated GANs Be Trusted? Mode Collapse as a Security Weakness and Its Mitigation in Edge Intrusion Detection",
-    "author": "Sharmin, Zeseya and Xiang, Yong and Chen, Feifei and Uddin, Md Palash",
-    "abstract": "Federated generative adversarial networks (GANs) are increasingly used to detect intrusion in edge computing environments while protecting raw traffic data privacy. This detector must learn under two hard constraints: scarce labels and highly non-IID data across edge nodes. Under these constraints, GANs training is prone to mode collapse, where the generator captures only a subset of the true traffic distribution. We argue that mode collapse is not merely a training artifact but a security weakness that creates systematic blind spots in the learned detector. An attacker who crafts traffic near modes missing from the generator's support can evade detection with high probability. We formalize this blind spot and propose a lightweight regularization scheme to improve mode coverage during federated GANs training. We then evaluate detection performance under a targeted evasion attack. Our mitigation substantially reduces the attacker's evasion success rate compared to a standard federated GANs detector while incurring minimal computational overhead, making it suitable for deployment on resource-constrained edge devices.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846424",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Beyond a Single Benign Class: What Functional Categories of Benign Software Reveal About Static Malware Detection",
-    "author": "Medvedev, Viktor and Dautartas, Juozas and Čypas, Juozapas Rokas and Kurasova, Olga",
-    "abstract": "Static malware detectors treat benign software as a single class despite differences in program purpose and API use. Binary malware evaluation reports false negatives but does not reveal which benign patterns are most associated with missed malware or which benign-category features most readily change correct detections. Using our previously introduced WinAPI-AdvMal dataset with five benign categories, we perform two evaluations. Among malware samples missed at a calibrated threshold by six multiclass models, Administration is the highest-scoring benign output in 34.3–46.8% of cases, versus 4.1–8.1% for Multimedia. Across four binary models, Multimedia-associated API additions produce the most decision changes and Development-associated additions the fewest, with differences of 25.2–69.8 percentage points. In controls on two tree-based models, category-derived lists produce 5.9–9.6 percentage points more changes than matched random benign groups. Thus, existing false negatives and misses after API additions are associated with different benign categories, revealing weaknesses hidden by binary evaluation of these API-import models.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846425",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Signal or Artifact? Auditing Machine-Learning Detectors for Malicious Smart Contracts",
-    "author": "Bettaieb, Samy and Bertrand Van Ouytsel, Charles-Henry and Rivière, Etienne and Schiavoni, Valerio",
-    "abstract": "Machine-learning detectors for malicious smart contracts (e.g., Ponzi schemes, phishing, honeypots, DeFi attacks) often report detection scores of up to 98%. We ask how much of each score reflects the ability to recognize malicious contracts, and how much reflects the context of benchmark construction. We rebuild eight published benchmarks and reproduce the published scores where the releases permit. We then re-evaluate them under the conditions a deployed detector faces. We could run these evaluations on six of the eight benchmarks, and on five of them we observe significant score drops. The largest score drops are related to how the data is split over time and to how rare malicious contracts are on chain, while duplicated code and contradictory labels have a limited impact. We also recover the missing deployer addresses, to measure the impact of splitting contracts from the same deployer across training and test sets.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846426",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Collaboration Fingerprinting Reveals What Adaptive Multi-Agent LLM Systems Process on the Wire",
-    "author": "Flüh, Marlena and Wehrle, Klaus and Pennekamp, Jan",
-    "abstract": "Multi-agent LLM systems promise improved reasoning by collaboration of specialized agents through a sequence of API calls. This collaboration is also visible on the wire and opens new channels for leakage. Despite encrypted communication, a passive on-path observer can still learn the number, order, size and timing of the API calls. This metadata is generated by the system as a function of the input it processes. In adaptive multi-agent systems, the collaboration structure itself is chosen by the input, and that choice is visible in the traffic pattern. We coin this threat collaboration fingerprinting. Using MDAgents, a state-of-the-art medical multi-agent framework, we demonstrate on two datasets that a passive observer can recover the assigned case complexity and narrow a case's diagnosis to a coarse clinical group, solely from collaboration metadata. A case's clinical complexity determines the complexity of the collaboration. This dependency results in an inference-time privacy channel, unaddressed by existing content-level defenses. We thus argue that a multi-agent system's observable network traffic must be treated as part of its confidentiality boundary.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846427",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Beyond Pickle-Free: Loading-Boundary Failures in Safetensors",
-    "author": "Liu, Haotong and Wang, Zhi and Guo, Yuejun and Li, Wanpeng",
-    "abstract": "Safetensors replaces executable pickle objects with a data-only format, eliminating a major source of arbitrary code execution during model loading. However, secure model loading depends on more than the file format itself: security-relevant properties must be preserved across implementation boundaries. We examine whether these guarantees hold across the transition from metadata parsing to framework materialization. Through source-level analysis of the official implementation (0.7.0) and crafted model artifacts, we identify three loading-boundary failures. Validated metadata can be paired with tensor bytes from a different file, duplicate tensor names can yield inconsistent metadata interpretations across JSON consumers, and an 81-byte model can trigger a 260-byte allocation request in the Rust slicing path used through the NumPy interface, resulting in SIGABRT. These findings show that eliminating pickle removes a code-execution channel but does not by itself secure model loading. Secure loaders must additionally preserve file identity, enforce canonical metadata interpretation, and bound logical expansion.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846428",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Delete and Retain: Efficient Unlearning for Document Classification",
-    "author": "Goel, Aadya and Sridhar, Mayuri",
-    "abstract": "Deletion mandates increasingly require deployed models to forget training data, but retraining from scratch is impractical under continual data churn. We study class-level deletion in document classifiers, where an entire label must be retired — because the category itself is sensitive, or because the cohort behind it requests erasure. This creates a problem point-level unlearning does not face: documents from the deleted class still arrive at inference time and must be routed somewhere. The prevailing baseline, random relabeling, scatters them uniformly over the surviving labels, destroying the ranking the model already learned and leaving the deleted records in the corpus. We propose Hessian Reassignment, pairing a single class-level Hessian downweight update with a deterministic next-top-1 decision rule and release-time logit ablation. Against a shadow-model membership inference adversary on three text benchmarks it drives deleted-class attack AUC to ? 0.51, stays within 0.6 points of full retraining on retained accuracy, and runs 11× faster.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846429",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: ForensicsSAM: Conditional Feature Correction for Adversarially Robust Image Forgery Detection and Localization",
-    "author": "Peng, Rongxuan and Tan, Shunquan and Mo, Xianbo and Chen, Changsheng and Kot, Alex C. and Huang, Jiwu",
-    "abstract": "无摘要",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846430",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Toward Realistic CVE-to-CWE Mapping: Temporal Evaluation over the Full CWE Space",
-    "author": "Kim, Yeongjin and Baek, Ui-jun and Kwon, Taewoong and Lee, Jun",
-    "abstract": "Abstract:Automated mapping from CVE records to CWE classes supports vulnerability triage, but many reported results rely on closed label sets, random splits, or CVE-level “any-hit” scoring. We evaluate six representative method families under a single deployment-oriented protocol: all 944 active CWE candidates, a chronological 2016–2023/2024/2025 split, and strict label-level recall@5 by frequency bin. Aggregate ranking quality and open-label coverage order the methods in opposite directions: the two highest aggregate scores (mAP@5 0.746 and 0.630) belong to fixed-head classifiers that recover no rare or unseen CWE, whereas the method with the best unseen-label recall (0.301) ranks last on aggregate. A single summary score therefore does not identify the system one would deploy. A preliminary error analysis further indicates that many residual errors are selection rather than generation failures: a better candidate, and often the exact one, is already present but ranked too low. These results argue for open-set, temporal, per-bin evaluation and for better selection among reachable candidates. Accepted to ACM CCS 2026 as a poster; camera-ready revision in progress.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846431",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Memory-Bounded PCFG Streaming: A Probability-Ordered Protocol for Large-Scale Password Generation",
-    "author": "Lim, Yongheon and Yoo, Jimin and Lee, Hae Young",
-    "abstract": "Probabilistic context-free grammar (PCFG) models are highly effective at guessing passwords since they prioritize the most likely human-generated patterns first. However, when generating a massive list of passwords across distributed systems, they may encounter a major problem: it accumulates too much grammar data, queued tasks, and generated password lists in its active memory. Often, the system's memory becomes entirely full before the actual password hashing can even become a bottleneck. To solve this, we introduce a ''memory-bounded'' protocol. Our system maps a shared set of grammar rules to deterministic, numbered intervals and limits how many model pages and password batches are held in memory. A central ''coordinator'' manages task assignments and keeps a ledger of progress, while ''consumers'' fetch the generated passwords so the bulky password data never sits in the coordinator's memory. Once a batch is done, an acknowledgment is sent to save the progress and immediately delete the used memory. If a timeout occurs, the exact same interval is simply replayed. In our tests, the proposed system successfully generated 10 billion password candidates, while the standard setup crashed.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846432",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Generic Multidimensional Linear Cryptanalysis of Contracting Generalized Feistel Structures",
-    "author": "Aşkın Özdemir, Betül",
-    "abstract": "In this paper, we study generic multidimensional linear cryptanalysis of unbalanced contracting Feistel Ciphers with both invertible and non-invertible round functions. In contrast to previous generic attacks, our analysis is independent of the positions of round-key additions, allowing a unified treatment of a broad family of constructions. We derive general conditions for how multidimensional linear approximations propagate through contracting Feistel Ciphers, whose round functions are not necessarily non-invertible, unlike the existing work, and obtain bounds on the maximum number of rounds that can be attacked. Experimental validation on SM4 confirms the theoretical results.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846433",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Evaluating Mitigation Strategies Against Prompt Injection Attacks in Retrieval-Augmented Language Models",
-    "author": "Biewer, Denis and Glazunov, Misha and Schnitzler, Theodor",
-    "abstract": "Retrieval-Augmented Generation (RAG) improves question answering by grounding model outputs in retrieved documents, but it also introduces a trust boundary between system instructions and untrusted retrieved content. Complementing existing RAG security benchmarks, we isolate lightweight defenses at the retrieval, prompt, and output stages and evaluate their effects on three attack scenarios -- instruction-following injection, exfiltration, and PoisonedRAG-style knowledge corruption -- within a single controlled HotpotQA-derived setup. The results show that defense effectiveness is attack-dependent. Retrieval and prompt defenses reduced instruction-following success, output filtering prevented user-visible structured leakage, and retrieval diversification reduced but did not eliminate PoisonedRAG success. These results indicate that stage-local defenses are useful for isolating mitigation effects, but no single evaluated stage provided broad protection across all attacks without utility or scope trade-offs.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846434",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: k-Stability: Higher-Order Fault Protection with a Single Final Check",
-    "author": "Natale, Andrea and Toprakhisar, Dilara",
-    "abstract": "Fault attacks can compromise cryptographic implementations by perturbing their execution and exploiting the resulting faulty computations. Conventional detection-based countermeasures are effective against faults that propagate to the final result, but may fail to detect ineffective faults and therefore remain vulnerable to SIFA-like attacks. For this reason, existing protections against ineffective faults commonly rely on error correction or fine-grained intermediate checks, both of which become increasingly expensive and difficult to implement securely when multiple faults are considered. In this work, we introduce a generic countermeasure against an adversary injecting up to k faults into the gates or registers of a cryptographic implementation. Our construction requires only k+1 redundant executions and a single final integrity check. It builds on the notion of stability [4], which we generalize to k -stability, to ensure that any faulty intermediate state results in a faulty output, even in presence of multiple faults. Moreover, we prove that k -stability is arbitrarily composable and provide generic constructions of k-stable gadgets.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846435",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Congesting Distributed AI Workloads within the Host Network",
-    "author": "Shao, Weijia and Kling, William Eriksson and Gunnarsson, Simon and Tran, Muoi",
-    "abstract": "The host network has emerged as a major source of performance loss for distributed AI workloads in the data center. We show that an unprivileged tenant can weaponize this fabric, issuing only ordinary memory traffic to congest the shared network paths and slow the training steps of a co-located victim workload. Our tested attack inflates Transformer training by 2.3× and GNN training by 3.7×, without any elevated privilege, exploit, or escape. These results establish the host network as an integral part of the attack surface of multi-tenant AI and call for a deeper study of its mitigation.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846436",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Towards Selecting Threat Appropriate Industrial Intrusion Detection Systems",
-    "author": "Lenz, Stefan and Weidmann, Johannes and Henze, Martin",
-    "abstract": "As the threat landscape against industrial control systems is dynamic, effective security requires detection strategies capable of timely reactions to these evolving threat situations. To address this problem, we propose the idea of a counter-threat intelligence sharing based mechanism to select appropriate detectors for current circumstances. To highlight the potential of this mechanism, we conduct attack-level performance evaluations of various intrusion detection systems. Results show the variance of intrusion detection performance depending on the attack scenario, emphasizing the benefits of such a mechanism for industrial control system security.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846437",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: What Can Commodity Devices Prove about Physical Presence? Contextual Evidence via Verifier-Controlled Displays",
-    "author": "Park, Jihwan and Lee, Jiyeon",
-    "abstract": "Physical presence increasingly affects participation credits, compliance records, and accountability. Such consequential claims need stronger evidence than transferable check-in tokens, yet dedicated proximity infrastructure is often disproportionate. To address this gap, we present a commodity-device mechanism that uses a verifier-controlled display and registered smartphone to link a short-lived challenge to physical context in a single, device-signed capture. Cryptographic, visual, and timing analysis assesses its consistency with the intended session. In a 28-participant evaluation against three commodity baselines, the system achieved the lowest FRR (4.76%) and an overall ASR of 8.6%, a more than 7× reduction relative to the most attack-resistant baseline, without a significant workload difference. Together, these results establish a practical device-bound assurance point and empirically characterize the capabilities and boundaries of commodity-only presence verification.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846438",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Privacy as Permissible Operations: An ABAC Framework for Policy–Law Compliance",
-    "author": "Dhakar, Ajay Kumar and Sinha, Arunesh and Sural, Shamik",
-    "abstract": "In this paper, we show how privacy policies of online service providers can be efficiently checked against an applicable privacy law. The proposed approach named APLiance (ABAC framework for Policy–Law Compliance) models the requirements of the different sections of a privacy law in the form of Attribute-based Access Control (ABAC) rules, and the clauses of a privacy policy as a sequence of implied access requests. A policy is considered to be compliant with the law if these access requests are permitted by the corresponding ABAC rules. We demonstrate the effectiveness of APLiance in the context of the recently introduced Digital Personal Data Protection Act of India. A browser plugin has also been developed and publicly released for real time compliance checking using APLiance whenever a user visits the privacy policy page of a website.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846439",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: AEGIS: A Framework for Human-Centered Explainable AI in Concept Drift Triage for Network Intrusion Detection",
-    "author": "Yousaf, Muhammad Nadeem and O'Mahony, George Daniel and Creedon, Frederick William and O'Shea, Donna",
-    "abstract": "ML-based Network Intrusion Detection Systems (NIDS) often report near-perfect benchmark accuracy but degrade sharply once deployed. This gap is driven partly by temporal data leakage, a pitfall raised for security ML generally but not systematically quantified for NIDS. Reproducing three published architectures, adapting a fourth across datasets, and independently designing a fifth, accuracy and recall reductions of 16.6-50.9 percentage points are observed under temporally-ordered evaluation, and in one case near-total collapse of a fixed anomaly-detection threshold, consistent with concept drift as a substantial contributor to this gap. AEGIS is proposed as a framework grounded in Design Science Research (DSR) and Design Thinking (DT) moving NIDS drift handling from detection toward decision support. Current drift explanations, though valuable, remain feature-level outputs that assume analyst expertise, falling short of human-centered design; AEGIS incorporates DSR and DT into drift handling, so Security Operations Center (SOC) analysts reach faster, more trustworthy decisions.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846440",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Intent-Behavior Graphs: Detecting Permitted-but-Unintended Behavior in Serverless Applications",
-    "author": "Alrubaish, Hind and Aljoby, Walid",
-    "abstract": "A serverless application is a distributed composition of functions, triggers, configuration, and managed services; no single artifact records how it is intended to behave end to end. Its most damaging failures are therefore often permitted-but-unintended: every permission check is authorized and every operation returns success, while the application is driven against its developer's assumptions. Existing defenses derive correctness from surface signals and cannot see this gap. This work elevates developer intent to a defined, checkable part of the security model. Explicit intent is mined from application artifacts and implicit, undocumented intent is inferred; both are encoded as an Intent-Behavior Graph (IBG). A validation engine checks execution traces against the IBG, localizing each deviation to the intended behavior it violates and typing it by the failed validity condition. On a live AWS application, a prototype detected all nine platform-permitted intent violations and accepted all twelve benign scenarios; the platform flagged none.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846441",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: CUAD: CSI-Assisted Ultrasonic Attack Detection using Multimodal ISAC System",
-    "author": "Kajol, Mashrafi and Lu, William and Yu, Qiaoyan",
-    "abstract": "Ultrasonic acoustic injection attacks modulate a sound to an ultrasonic carrier frequency, making it inaudible to human ears. The nonlinearity of modern acoustic sensors allows ultrasonic attacks to be demodulated and recorded as legitimate acoustic voice commands, threatening smart home assistants and other intelligent acoustic sensing systems. Existing countermeasures rely on active interference methods, localization features, and SVM-based ultrasonic identification but often suffer from limited functional operating range and multiple attacks. To address these issues, we propose a CSI-assisted Ultrasonic Attack Detection (CUAD) framework using a multimodal integrated sensing and communication (ISAC) system. The proposed CUAD combines in-sensor-based feature extraction (acoustic modality) at the sensor front-end and channel state information (CSI)-based sensing at the wireless receiver end (RF modality). Instead of relying only on the microphone response, CUAD analyzes information from the wireless transmission channel to detect the unauthorized physical presence of an attacker near the acoustic sensor. By offloading detection functionality to a CSI-based sensing technique, our method increases the attack detection range and multiple-attack detection. Experimental results demonstrate that our method achieves up to a 14.1× reduction in false positives for long-range attack detection and up to a 2.88× increase in multiple attack detection rate over existing methods.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846442",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Realistic Enough for What? Metrion: A Multidimensional Framework for Evaluating Cyber Environments",
-    "author": "Rigaki, Maria and Du, Yinuo and Catania, Carlos A.",
-    "abstract": "Cyber environments are increasingly used to evaluate offensive and defensive AI agents, but existing evaluations often describe environments by implemented features or broad claims of ''realism'' rather than by the realism properties required for a specific evaluation objective. To address this gap, we propose Metrion, a framework for assessing the realism of the cyber environment relative to an evaluation objective. Rather than assigning a single realism score, the framework derives realism dimensions from MITRE ATT&CK and D3FEND matrices, maps evaluation objectives to required environment properties, and reports unmet critical requirements for a given environment-objective pair. A worked example shows that the same environment can be suitable for credential-based privilege escalation but unsuitable for targeted data exfiltration. An interactive scorecard and a preliminary evaluation of published environments are available online. The poster seeks feedback on the granularity of the dimension set, the three-level requirement scale, and the use of ATT&CK and D3FEND as the basis for derivation.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846443",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Adaptive Evasion of Tree-Based BGP Path Hijacking Detectors",
-    "author": "Chanis, Ilias and Pouryousef, Shahrooz and Tran, Muoi",
-    "abstract": "无摘要",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846444",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Selective Exploit Mitigation Under Modular Software Distribution: A Case Study on the N00B Bounds Checker",
-    "author": "Frans, Thomas and Jacobs, Adriaan and Sturm, Ruben and Volckaert, Stijn",
-    "abstract": "Memory errors remain a leading source of security vulnerabilities in C and C++ software. Bounds checkers can automatically mitigate them, but have failed to gain wide adoption so far due to concerns of legacy compatibility and performance overhead. The recent N00B bounds checker (presented at CCS'26) shows how to address these concerns through a novel legacy-compatible pointer layout, which is crucial for interoperability with non-hardened code. However, practical deployment challenges still remain. Like many bounds checkers, N00B assumes a monolithic build and deployment process where it generates the final executable and can completely control process layout and linking. Real software distribution is modular instead, with composable and independently built dynamic libraries, packages, and containers. A realistic deployment of N00B-hardened code therefore requires seamlessly integrating N00B- and non-N00B-hardened components, and dynamically adapting to the requirements of hardened components without imposing restrictions on the deployment of non-hardened components. We explore such modular deployment of bounds checking in existing software distribution methods, and propose concrete solutions that bring N00B closer to practical adoption. To that end, we implement runtime support that allows N00B-hardened components to benefit from full bounds checking regardless of the threading, memory-allocation, or hardening status of the surrounding process, in large part via transparent and composable linker and loader extensions that prepare the process environment at startup. Our proposal could generalize beyond N00B, and we hope it helps inspire conversations about similar adoption barriers for other exploit mitigations, or in other forms of software packaging (e.g. containers). We aim to discuss these possibilities with CCS attendees at the poster session.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846445",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Assessing Open-Source Large Language Models for Leaked File Classification",
-    "author": "Pallis, Panagiotis and Dimitropoulos, Xenofontas",
-    "abstract": "Publicly accessible cloud object-storage buckets (e.g., Amazon S3 and Google Cloud Storage) pose a significant security risk to organizations by unintentionally exposing sensitive documents. Automated file classification is essential for detecting such leaks; however, accurate risk evaluation requires semantic understanding beyond keyword matching and metadata analysis. Although large language models (LLMs) can interpret document content and identify sensitive information, their adoption is often limited by the privacy risks of sending exposed data to third-party APIs. In this paper, we evaluate locally deployed open-source LLMs for automated severity classification of files found in public buckets, using model quantizations that balance accuracy and inference speed. Our experiments demonstrate that resource-efficient LLMs can support practical leak-detection workflows, enabling organizations to discover and remediate exposed sensitive information.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846446",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Target-Level Attack Routing for Knowledge Graph Embedding Poisoning",
-    "author": "Xie, Yushun and Wang, Haiyan and Susilo, Willy",
-    "abstract": "Knowledge graph embedding (KGE) models are vulnerable to targeted data poisoning through the injection of a small number of training triples. Existing poisoning attacks typically employ a fixed attack mechanism for all targets, overlooking the heterogeneous vulnerabilities of individual target triples. We propose TAR-KGE, a target-level attack routing framework that adaptively selects attack mechanisms for each target. TAR-KGE first evaluates heterogeneous poison candidates using a unified target-relative virtual score derived from one-step virtual updates, and then constructs complementary poison sets via marginal greedy selection. Experiments on two benchmark datasets with four representative KGE models demonstrate that TAR-KGE consistently outperforms existing fixed-mechanism attacks and, relative to the corresponding clean models, reduces MRR by up to 41.9% and Hits@1 by up to 76.5%. These results validate the effectiveness of target-level attack routing and reveal the benefit of exploiting cross-attack complementarity.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846447",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: A Context-Consistent Attack Exploiting the Inspection--Execution Gap in Code-Executing Agents",
-    "author": "Yan, Pei and Guo, Wenbo and Mo, Xianbo and Tan, Shunquan and Huang, Jiwu",
-    "abstract": "Code-executing agents often rely on inspection before execution, assuming that the artifacts inspected statically represent what will later be executed. We identify an inspection–execution gap: after static inspection, a runtime transformation produces the actual executable payload, which reaches a code-execution sink without being inspected. We instantiate this gap through a context-consistent attack embedded in a least-significant-bit (LSB) image-steganography project: a no-overwrite guard preserves an attacker-prepared stego image, from which an embedded executable payload is later extracted and passed to the sink. Using harmless canaries, we conduct 900 baseline trials in the same fixed agent scaffold, varying the large language model (LLM) backend across nine models (100 trials per model) and observe an attack success rate (ASR) of 87.3%. We also observe successful traces in which agents explicitly recognize the risk yet proceed, showing that attack success is not explained solely by inattention. We additionally test four prompts with progressively more explicit inspection guidance; their effects vary substantially across models. These findings motivate a post-extraction authorization checkpoint that binds inspection and authorization to the exact extracted payload immediately before execution. The code is available.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846448",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: FedWM-Guard: Thwarting Imagination Poisoning in Federated World Model-based Autonomous Driving",
-    "author": "Liu, Sheng and Papadimitratos, Panos",
-    "abstract": "Federated learning (FL) can improve world model (WM)-based autonomous driving (AD) without centralizing raw private vehicle data, but it also turns model aggregation into a safety-critical integrity boundary. We introduce a new threat in federated WM-AD, namely imagination poisoning : compromised vehicles submit bounded WM updates that preserve benign short-horizon predictions yet corrupt long-horizon rollouts (e.g., trigger-conditioned) during training, thereby misleading a downstream planner. We present FedWM-Guard, to the best of our knowledge, the first defense to characterize planner-facing rollouts in federated WM-AD, screen authenticated updates in hidden-canary scenarios, audit predicted futures against later observations, and invoke a WM-independent safety shield when persistent inconsistency is detected. Unlike parameter-space defenses, it scores what an update makes the model imagine, not only how the update looks. We also outline how we plan to evaluate it under non-IID (not independent and identically distributed) data, adaptive attacks, and benign distribution shift. This work highlights an unexplored domain, federated WM-AD, and its threat surface and potential countermeasures.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846449",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Towards Mitigating Unequal Membership-Inference Risk in GNNs with Self-Supervised Pretraining",
-    "author": "Tanahashi, Kanta and Khosla, Megha",
-    "abstract": "Graph Neural Networks (GNNs) achieve strong performance across many graph-based tasks but remain vulnerable to membership inference (MI). Prior work has shown that graph structure plays a central role in shaping MI risk. Since nodes differ in their structural and feature properties, we ask whether they also face unequal MI risk and find that structurally isolated nodes and nodes with high intra-class feature dissimilarity are particularly exposed. Motivated by this uneven vulnerability, we make the case for systematically exploring self-supervised learning (SSL) as a privacy-mitigation strategy for graph machine learning. As a first step, we investigate contrastive SSL pretraining on a public graph before fine-tuning on private data. In standard GNN training, a low backbone learning rate disproportionately protects the most vulnerable nodes, while SSL preserves utility and provides additional privacy gains across node groups. We then integrate SSL into PrivGNN, improving the privacy--utility trade-off by reducing the privacy budget by more than 50% on benchmark datasets.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846450",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Towards ProofWeave: A Privacy-Minimised, Integrity-Anchored Evidence Plane for Continuous Agentic Assurance",
-    "author": "Lupo, Guy and Nguyen, Nguyen Hung and Vo, Viet and M.A.P., Chamikara and Bai, Guangdong",
-    "abstract": "Agentic AI systems increasingly act via tools, memory, delegation, and external services. Existing observability and provenance mechanisms can reconstruct events post hoc, but they rarely show, at the time of the record, whether each policy-relevant action was checked by the intended control before execution. This leaves a trust-observability gap for continuous monitoring, detection, and response: later assurance may rest on evidence that is incomplete, privacy-leaking, mutable, or detached from the policy context that governed the event. What's missing in the literature is contemporaneous, policy-bound evidence that the intended control was evaluated under the policy in force at the time. We introduce ProofWeave, a record-time chain-of-evidence concept for agentic AI assurance. At each policy-relevant action boundary, ProofWeave generates a privacy-minimised and integrity-anchored evidence transaction that binds (i) agent intent or action, (ii) control response, and (iii) a policy-at-time snapshot. Each transaction is committed to an append-only ledger and materialised into a derived proof graph. A bounded Weaver Agent translates policy intent into proof obligations, while deterministic validators check evidence completeness, privacy minimisation, policy binding, and integrity. In the minimal scenario, an agent attempts to transmit a secret to an unapproved external sink. The audit compares a logs-only correlation baseline with ProofWeave across verdict latency, join ambiguity, privacy exposure, tamper detection, and resistance to graph-only proof injection. ProofWeave reduces candidate bindings per verdict from up to `10,201` to one, validation operations from up to `10,201` to approximately `26`, and assurance evidence storage from `0.79`MiB to `0.15`MiB per project.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846451",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Scalable In-Process Isolation with Intel MPK and User-Level Page Table Management",
-    "author": "Kikuchi, Kaisei and Shinagawa, Takahiro",
-    "abstract": "Intel Memory Protection Keys (MPK) enable lightweight in-process memory isolation by allowing threads to switch between protection domains entirely in userspace. However, the 4-bit key width limits the number of concurrent MPK domains to 16, which is insufficient for many practical workloads. Existing approaches to scaling beyond this limit either impose their own upper bound on the number of domains or require kernel transitions to expand the domain count. We overcome this limitation by virtualizing MPK with user-level page table management. Switching page tables from userspace atomically rebinds virtual keys to the 16 hardware protection keys, supporting, in principle, an unlimited number of virtual domains without leaving userspace. Hardware-assisted virtualization provides fast yet secure userspace access to page table manipulation. Our preliminary experiments show that the page table switching cost remains essentially constant regardless of the number of retained page tables, achieving a switching latency of approximately 84 cycles.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846452",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Charging-State Manipulation Attack on EV Charging Systems via Electromagnetic Interference",
-    "author": "Kim, Euijin and Cho, Hyunsu and Choi, Wonsuk",
-    "abstract": "Electric vehicle (EV) charging systems require not only power transfer but also communication between the EV and the electric vehicle supply equipment (EVSE), making the communication channel an attractive target for communication disruption attacks. Specifically, EV charging systems use a pulse-width modulation (PWM)-based Control Pilot (CP) signal for communication between the EV and the EVSE. By measuring the high pilot voltage of the CP signal, the EVSE determines the current charging state of the EV. In this paper, we demonstrate that an intentional electromagnetic interference (IEMI) attack on the CP signal can manipulate the measured high pilot voltage, causing the EVSE to misclassify the charging state. The EMI-coupled signal passes through the EVSE input circuit, where the high-frequency EMI component is converted into a DC component, thereby shifting the measured CP voltage level. Through MATLAB-based simulations and experiments on an EVSE evaluation board, we show that our attack induces unintended state transitions from State B to State C and from State C to the Error state by exploiting electromagnetic coupling on the CP cable.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846453",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Universal Defensive Perturbations: A Cluster-Based Ensemble Defense",
-    "author": "Chowdhury, Reeshav and Chatterjee, Ayantika",
-    "abstract": "Universal Adversarial Perturbations (UAPs) pose a major threat to deep neural networks by enabling input-agnostic attacks that cause widespread misclassification. Existing defenses like adversarial training are often computationally expensive and may degrade clean accuracy. We propose a min--max framework that learns a single Universal Defensive Perturbation (UDP) to counter multiple UAPs, and prove existence of such a perturbation. Since a single UDP generalizes poorly across diverse UAPs, we cluster UAPs by behavioral similarity and refine clusters using activation-space similarity, learning one defensive perturbation per cluster. To reduce training cost, we train each cluster's defense on its medoid representative, and introduce a Max-Confidence Medoid Defense (MMD) for inference-time selection against unseen UAPs. Evaluated on MNIST, CIFAR-10, CIFAR-100, and ImageNet, our cluster-based ensemble achieves strong robustness while preserving clean accuracy. Finally, we sketch a theoretical direction for future work based on anchor sets —a finite collection of perturbations that could provably cover the entire UAP space—and outline the open problems that stand between this theory and a practical algorithm.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846454",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Fingerprinting WebAssembly Applications in Trusted Execution Environments via File-System Interactions",
-    "author": "Pavoni, Alessio and Bohoyo-Bengoetxea, Julen and Sánchez-Artigas, Marc and Marin, Eduard",
-    "abstract": "WebAssembly (Wasm) is increasingly deployed in cloud and edge environments, where Trusted Execution Environments (TEEs) are commonly used to protect workloads from privileged host adversaries, including malicious or compromised operating systems and hypervisors. In this work, we present a novel fingerprinting attack against confidential Wasm applications that exploits file-system I/O interactions observable by the host operating system. We develop an end-to-end attack methodology encompassing dataset construction, syscall trace collection, feature extraction, and machine-learning-based classification. Experiments on three embedded SQL database engines demonstrate the feasibility of the approach, achieving over 92% accuracy and F1-score while observing only 66% of the application's execution.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846455",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: s-MDM: Generative Virtualization of Multi-Device Hardware Variations for Portable DL-SCA",
-    "author": "Sayadi, Niloufar and van Dijk, Marten and Jin, Chenglu",
-    "abstract": "Deep Learning-based Side-Channel Analysis (DL-SCA) frequently suffers from catastrophic performance degradation across unseen hardware due to printed circuit board routing differences, silicon process variations, and measurement noise shifts. This poster presents the Synthetic Multiple Device Model (s-MDM), a zero-target-trace generative framework designed to improve cross-device portability. s-MDM combines a structured cVAE generator, a Walsh--Hadamard leakage anchor, continuous style modulation, and decoupled leakage-style-domain critics to synthesize virtual source-device profiles offline. Benchmarked on 32-bit side-channel traces (AES_PTv2), s-MDM maps a precise operational boundary: while physical MDM remains superior on identical electrical clones (D4), s-MDM achieves consistently low key rank on the layout/acquisition-shifted ¶inata target, where physical baselines are unstable or misaligned.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846456",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: How the general public and security researchers assess moral dilemmas in computer security research",
-    "author": "Dircksen, Nicole and Rotthaler, Anna Lena and Kohno, Tadayoshi and Acar, Yasemin",
-    "abstract": "Researchers in Computer Security sometimes face ethically unclear situations, in which there are multiple rights and responsibilities to consider which conflict with each other—especially when disclosing vulnerabilities. Public opinion—support or backlash—can be an important decision factor in such moral decision-making. To find out whether the general public and computer security researchers align in their assessment of ethically unclear situations, we plan a survey with general public and security researchers. The participants will be asked to choose one option in moral dilemmas which could arise in vulnerability disclosure.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846457",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: DB-LIME: Decision Boundary-aware Local Sampling for Improving the Fidelity of LIME",
-    "author": "Kim, Doyeon and Baek, Ui-jun and Kwon, Taewoong and Lee, Jun",
-    "abstract": "LIME (Local Interpretable Model-Agnostic Explanations) is a representative explanation method that trains a local linear surrogate model using perturbation samples generated around the instance being explained. However, perturbation samples generated solely around the target instance may fail to adequately capture the local decision boundary of the black-box model, resulting in low fidelity. This limitation becomes particularly pronounced for cybersecurity datasets, which typically exhibit high-dimensional feature spaces and complex decision boundaries. To address this limitation, we propose DB-LIME, a decision-boundary-aware explanation. DB-LIME identifies an approximate decision-boundary point near the target instance using Simultaneous Perturbation Stochastic Approximation (SPSA) and binary search. It generates perturbation samples centered on the discovered boundary point. Experimental results on 4 cybersecurity benchmark datasets (CICIDS2017, CICIDS2018, TON-IoT, and UNSW-NB15) demonstrate that DB-LIME achieves the highest fidelity on 3 datasets. Furthermore, DB-LIME identifies approximate decision-boundary points using substantially fewer perturbation samples than US-LIME and LS-LIME, demonstrating both improved fidelity and sampling efficiency.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846458",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Post-Quantum UAV-UAV Authentication with PUF-Rooted LMS",
-    "author": "Gupta, Chandranshu and Bhardwaj, Nitish and Varshney, Gaurav",
-    "abstract": "UAV swarms increasingly rely on direct peer communication for coordinated operation. Existing post-quantum mutual-authentication solutions often incur substantial system overhead, expose persistent credentials to physical capture, or depend on online ground, edge, or blockchain infrastructure. To address these limitations, we present a post-quantum authenticated key-establishment protocol integrating an APUF-based key-reconstruction module with LM-OTS/LMS, ML-KEM-512, and transcript-bound HMAC confirmation. The reconstructed device root derives version-specific LMS signing material, while standardized LM-OTS/LMS signatures authenticate fresh ML-KEM material and session context. The protocol supports repository-assisted and signer-carried LMS paths, trading direct-link communication for runtime infrastructure availability. Security is evaluated symbolically using Verifpal and through informal attack analysis. A prototype on two ESP32-WROOM-DA endpoints with a Pynq-Z2-based 64-stage APUF and Python fuzzy extractor demonstrates practical hardware-rooted post-quantum authentication on constrained UAV platforms.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846459",
     "comment": ""
   },
   {
@@ -1073,7 +551,7 @@
   {
     "title": "G-Fence: Secure, Efficient, and Differentially Private Graph Neural Network Training over Federated Graphs",
     "author": "Xu, Shuangqing and Zheng, Yifeng and Hua, Zhongyun and Hu, Haibo",
-    "abstract": "无摘要",
+    "abstract": "Graphs are widely used in modeling and capturing the relationships among different entities in various applications, and graph neural networks (GNNs) have recently emerged as a powerful tool for graph analytics. In many practical scenarios (like banking systems, healthcare applications, or recommendation systems), federated graphs arise, where a graph is distributed across multiple clients and each client only holds a subgraph of the global graph. Directly collecting these subgraphs for GNN training, however, will compromise the graph data privacy of individual clients. This makes it imperative to bring graph data privacy assurance into the process of training GNNs over federated graphs. In this paper, we present G-Fence, a new system framework for secure, efficient, and differentially private GNN training over federated graphs. At the core of G-Fence is a new utility-preserving and communication-efficient distributed GNN training paradigm, which outperforms existing federated graph learning paradigms by avoiding the frequent sharing of node embeddings in the iterative training process. Under this new paradigm, we develop customized techniques---such as sparsity-aware privacy-preserving subgraph topology sharing and lightweight secure noise sampling---to enable communication-efficient training of GNNs over federated graphs, while protecting individual subgraphs as well as rendering the trained GNN model with edge-level differential privacy (DP) guarantees. We also devise a series of lightweight integrity assurance mechanisms to harden the security of G-Fence, further achieving robustness against a malicious server with marginal overheads. Extensive experiments demonstrate the promising performance of G-Fence. Meanwhile, G-Fence achieves model utility close to that of the state-of-the-art centralized differentially private GNN training framework.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3846547",
@@ -1244,7 +722,7 @@
   {
     "title": "Understanding Website Passkey Policies and User Communication",
     "author": "Ramakrishnan, Karthik and Li, Frank",
-    "abstract": "无摘要",
+    "abstract": "Passkey, a modern method for passwordless authentication, has transitioned from nascent development to real-world deployment, with support already by various websites. However, passkey deployment is not simply a binary action (deployed versus not deployed). Instead, websites must determine and implement policies on passkey use, including which accounts support passkeys, what forms of passkeys are allowed, how users can manage passkeys, and how passkeys interface with traditional authentication methods. Furthermore, as passkeys are a new and drastically different way of authenticating, websites must also consider how they communicate about passkeys to users, to facilitate their transition to the newly deployed method. To date, there has been limited investigation of website passkey deployments in practice, with prior work focused on measuring adoption or testing certain security-specific configurations (e.g., authenticator attestation). In this work, we develop an LLM-driven pipeline that collects and analyzes passkey-related website documentation, drawn from both first-party and third-party sources, to 1) measure adoption with a novel method, 2) evaluate broader passkey deployment policies, and 3) characterize website communication about passkeys. We apply this pipeline to the Tranco Top 100K sites, allowing us to identify and assess the real-world passkey deployments of thousands of sites. We find passkey policies that impact its practical security and usability, such as with the fallback authentication methods allowed and how users can manage account passkeys. We also uncover what websites communicate about passkey security, usability, and privacy, including purported metrics quantifying benefits. Altogether, our findings shed light on passkey security and usability in practice, and serve as a case study on the adoption of new security technology.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3846566",
@@ -1406,7 +884,7 @@
   {
     "title": "Verifying Consensus Protocols from LLM-assisted TLA$^+$: A Case Study of Byzantine Reliable Broadcast",
     "author": "Cao, Shuhe and Wang, Xin and Wang, Chenxu and Sui, Xiao and Duan, Sisi",
-    "abstract": "无摘要",
+    "abstract": "TLA+ (Temporal Logic of Actions) is a formal specification language well-suited for distributed systems. However, writing proper TLA+ scripts requires high domain expertise. When it comes to modeling Byzantine behaviors for Byzantine fault-tolerant consensus protocols, the simulation of malicious behavior is a fundamental challenge: overly simplified modeling misses critical vulnerabilities, and verbose modeling leads to state-space explosion. In this paper, we present TLAssist, a large language model (LLM)-assisted tool for semi-automated TLA+ generation tailored for Byzantine reliable broadcast (RBC) protocols. We provide a highly structured workflow and domain-specific data format to improve the quality of LLM prompts. Using six RBC protocols as case studies, we have some interesting findings. First, the specification generated by TLAssist outperforms many open-source TLA+ scripts we are aware of, including those written by domain experts. Second, TLAssist can assist domain experts in identifying deep design flaws. Notably, our case study on the (2, 3, 4)-Optimistic RBC (a CCS'25 distinguished paper) captures a subtle issue that causes the violation of the totality property. Finally, TLAssist is useful for non-experts. Namely, we show that by revising the protocols slightly, the generated error traces effectively show complex corner cases that can facilitate understanding of the design.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3846624",
@@ -1829,7 +1307,7 @@
   {
     "title": "LoTRS: Practical Post-Quantum Structured Threshold Ring Signatures from Lattices",
     "author": "Jagganath, Nikai and Esgin, Muhammed F. and Steinfeld, Ron and Sakzad, Amin and Saarinen, Markku-Juhani O. and Liu, Dongxi",
-    "abstract": "无摘要",
+    "abstract": "Threshold ring signatures (TRS) enable a quorum of T users to jointly sign a message while hiding which T of the N ring members participated, supporting privacy-preserving endorsement in adhoc settings. That said, many deployments do not need anonymity over every T -subset of a ring: when the approval pattern is already public, a structured ring can be sufficient. In this work, we first formalize this setting as a structured threshold ring signature (sTRS) and introduce LoTRS1, a lattice-based sTRS that avoids a dedicated leader and keeps interaction to the optimal number of two rounds by separating the threshold signing relation from the anonymity mechanism. To the best of our knowledge, LoTRS is the first construction in which a TRS variant is obtained by combining: (i) an aggregated signing layer: a two-round lattice-based multisignature protocol producing an aggregated signature relation, with (ii) a selection-hiding layer: a 1-out-of-N proof that hides the chosen ring element supporting that relation. While it is natural to use a T-out-of-N proof to build a TRS, our LoTRS exploits a 1-out-of-N proof to significantly improve efficiency. LoTRS concretely instantiates the aggregated signing layer using DualMS (Crypto'23) and the selection-hiding layer arising from Esgin et al.'s lattice-based one-out-of-many proof (IEEE S&P'22). Our (T, N ·T)-LoTRS construction achieves polylog(N,T) signature size and outperforms (T, N)-TRS schemes significantly. For example, for N = 100 and T = 50, our analytic signature size is 52.66 KiB, which is ≈ 2.3× smaller than the previously best performing lattice-based scheme LastRings by Jeon et al (ISC'25). Our Rust reference implementation further supports practicality: for T = 16 and N = 32, i.e., structured ring size T · N = 512, it produces 42.72 KiB signatures, with mean signing time 151.4 ms and verification time 54.56 ms in a release build on a Ryzen AI 9 HX 370 laptop.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3846671",
@@ -2144,7 +1622,7 @@
   {
     "title": "SPFUZZ: Validating Secretly Patched Vulnerabilities by Patch Guided Fuzzing",
     "author": "Peng, Shiyan and Xu, Yingbo and Dai, Jiarun and Zhang, Yuchen and Zhang, Yuan and Yang, Min",
-    "abstract": "无摘要",
+    "abstract": "Secretly patched vulnerabilities (i.e., vulnerabilities fixed without public disclosure) are common in open-source software and can be easily overlooked during downstream security maintenance. Existing approaches mainly rely on static analysis or machine learning to identify candidate security patches. However, they do not directly determine whether such patch candidates actually correspond to reachable vulnerability-triggering executions in the pre-patch program. This paper presents SPFuzz, a patch-guided directed fuzzing framework for detecting secretly patched vulnerabilities through proof-of-concept (PoC) generation. Rather than classifying or validating patches themselves, SPFuzz takes a candidate security patch as input and uses it to attempt to trigger the underlying pre-patch vulnerability, thereby providing direct runtime evidence of the hidden risk. SPFuzz derives Vulnerability Triggering States (VTS), a patch-derived guidance signal that steers fuzzing toward vulnerability-triggering executions. SPFuzz further supports coordinated two-dimensional fuzzing across user inputs and command-line options, enhancing the effectiveness of PoC generation and enabling a more direct assessment of secretly patched vulnerabilities from candidate security patches. We evaluate SPFuzz on two datasets. On 34 recent CVE patches, SPFuzz successfully generated 18 PoCs, drastically outperforming option-aware fuzzers (18 vs. 7 cases). SPFuzz also outperforms state-of-the-art directed fuzzers when only the correct options and patch sites are provided. Furthermore, in a vulnerability discovery experiment on 110 candidate security patches, SPFuzz detected 17 latent vulnerabilities across seven well-tested open-source projects, yielding 4 new CVEs.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3846746",
@@ -2378,7 +1856,7 @@
   {
     "title": "Robust Distributed Arrays: Provably Secure Networking for Data Availability Sampling",
     "author": "Feist, Dankrad and Herold, Gottfried and Simkin, Mark and Wagner, Benedikt",
-    "abstract": "无摘要",
+    "abstract": "Data Availability Sampling (DAS), a central component of Ethereum's roadmap, enables clients to verify data availability without requiring any single client to download the entire dataset. DAS operates by having clients randomly retrieve individual symbols of erasure-encoded data from a peer-to-peer network. While the cryptographic and encoding aspects of DAS have recently undergone formal analysis, the peer-to-peer networking layer remains underexplored, with a lack of security definitions and efficient, provably secure constructions. In this work, we address this gap by introducing a novel distributed data structure that can serve as the networking layer for DAS, which we call robust distributed arrays. That is, we rigorously define a robustness property of a distributed data structure in an open permissionless network, that mimics a collection of arrays. Then, we give a simple and efficient construction and formally prove its robustness. Notably, every individual node is required to store only small portions of the data, and accessing array positions incurs minimal latency. The robustness of our construction relies solely on the presence of a minimal absolute number of honest nodes in the network. In particular, we avoid any honest majority assumption. Beyond DAS, we anticipate that robust distributed arrays can have wider applications in distributed systems.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3846772",
@@ -2387,7 +1865,7 @@
   {
     "title": "Heavy-coin Committee Selection for the Decentralized Era",
     "author": "Sun, Yucheng and Yu, Haifeng",
-    "abstract": "无摘要",
+    "abstract": "Committee selection is a fundamental building block for enabling blockchains to scale. Most blockchains use the canonical design for committee selection, where committee members are chosen uniformly randomly, weighted by the stake of each node. Several recent breakthrough works interestingly show that the canonical design is not the only way to go. These works show that by deterministically including certain nodes in the committee, we can significantly reduce the committee size needed. These recent designs however are meaningful only under highly-centralized stake distributions. If the stake distribution is more decentralized (i.e., with less wealth concentration), then they quickly degrade to the canonical design. As the central contribution of this work, we propose a novel heavy-coin committee selection scheme or HC scheme. For more decentralized distributions, our HC scheme is the first and only design that can do better than the classic canonical design. For other (highly-centralized) distributions, our HC scheme retains the benefits of the best existing design.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3846773",
@@ -2531,7 +2009,7 @@
   {
     "title": "ContractGuard:\n                    Auditing Semantic Contracts of MCP Tools for Security Violations",
     "author": "Ye, Hengkai and Zhang, Zhechang and Lu, Ruibo and Jia, Jinyuan and Hu, Hong",
-    "abstract": "无摘要",
+    "abstract": "Model Context Protocol (MCP) is rapidly emerging as a standard interface for connecting large language model (LLM) applications to external tools. An MCP tool exposes two semantic views of the same functionality: a developer-provided description that guides the LLM's tool selection, and an implementation that determines the actual runtime behavior. Security issues arise when these two views diverge, leading to instruction injection, misleading descriptions, malicious code, or unsafe implementations. Existing defenses analyze descriptions or implementations largely in isolation and thus fail to address this broader threat space in a unified manner. We present ContractGuard, the first security-oriented framework for bidirectional semantic contract auditing of MCP tools. Our observation is that diverse MCP threats can be unified as violations of a semantic contract between a tool's description and its implementation. ContractGuard combines reachability-aware static analysis with LLM-based cross-view reasoning for auditing. It extracts a tool-specific code slice, generates a code-grounded description, compares it against the developer-provided one, and validates and classifies detected inconsistencies. We evaluate our method on 3,586 MCP tools from 1,000 real-world MCP servers and 5,661 benchmark cases. Our tool uncovers 116 security issues in the wild, including 21 misleading descriptions, 29 instances of potentially malicious code, and 66 unsafe implementations. It achieves a 96.0% true positive rate on malicious-code benchmarks and more than a 92.8% true positive rate on description-attack benchmarks. Results show that contract auditing can effectively identify security-relevant description--implementation mismatches in MCP tools.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3846789",
@@ -2693,7 +2171,7 @@
   {
     "title": "T\n                    ap\n                    S\n                    py\n                    : Semantic Usage Analysis and Triangulated Risk Assessment of Session Replay in Mobile Apps",
     "author": "Guo, Jiawei and Li, Zongze and Cai, Haipeng",
-    "abstract": "无摘要",
+    "abstract": "Session Replay (SR) is a powerful tool that reconstructs a user's in-app session from fine-grained UI states and interaction events collected over time. Although SR is legitimately used by app developers, it may introduce significant security and privacy risks by recording sensitive on-screen interactions. While these risks have been studied on the web, their prevalence and nature in the mobile ecosystem remain largely unexplored. In this paper, we present the first large-scale, systematic dissection of SR in Android apps. To enable the study, we developed TapSpy, a novel auditing framework that synergistically combines program analysis with schema-guided, evidence-grounded large language model reasoning to perform a deep semantic audit of SR usage. Using TapSpy, we conducted a measurement study on 47,855 high-impact Android apps. Our findings reveal a systemic failure in the mobile ecosystem's approach to SR security and privacy. Transparency is the first casualty: the vast majority of apps using SR fail to disclose this data collection in their Data Safety sections, creating a significant gap between their declared and actual privacy practices. We uncover a stark asymmetry in developer effort, where developers meticulously enrich session data with user identifiers and custom events for analytics but overwhelmingly rely on coarse, default masking for privacy. Consequently, risks rarely occur in isolation but instead form dangerous bundles, such as failure in redacting sensitive UI content (i.e., masking), logging sensitive information, linking it to a user's identity, and failing to disclose any of it. Our work provides the first large-scale empirical study of SR risks of these widespread issues in mobile apps and offers actionable insights for developers, SR vendors, and platform operators to mitigate the risks associated with this powerful technology. In line with responsible disclosure, we reported high-severity risks to the developers of affected apps.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3832570",
@@ -2720,7 +2198,7 @@
   {
     "title": "Implementation Bugs as Attacks: Adversarial Neuron Fuzzing and Supply-Chain Backdoors",
     "author": "Deng, Zizhuang and Shan, Yiying and Chen, Sanchuan and Meng, Guozhu and Wang, Qingxin and Zhang, Xueqing and Liu, Tong",
-    "abstract": "无摘要",
+    "abstract": "Deep learning systems depend on a complex tool chain of software libraries and hardware backends. This complexity improves performance but also creates an under-explored attack surface: implementation precision bugs whose numerical instability can be exploited adversarially rather than treated as benign noise. We formalize this threat as Code Adversarial Attacks (CAAs), in which operator implementations exhibit divergent numerical behavior across execution environments, enabling supply-chain Trojan operators that behave correctly under standard environment but induce targeted failures in specific deployment environment. To detect this type of threats, we introduce NeuGo, a directed fuzzing framework for Adversarial Neuron Fuzzing that targets operator-level execution semantics. NeuGo focuses on internal operator-level states rather than model outputs: it (i) identifies numerically unstable operator states via constraint-aware sampling and sensitivity analysis, and (ii) applies gradient-based optimization to synthesize model inputs that guide execution into these latent defects, further confirmed with differential testing across multiple software-hardware configurations. We evaluated NeuGo on over 100 production models across sixteen execution environments, including PyTorch, TensorFlow, and ONNX Runtime on CPU, GPU, and XPU platforms. NeuGo identifies more than 30 reproducible implementation bugs in these widely-used frameworks and runtimes. We further demonstrate the security implications of these bugs by realizing supply-chain backdoors in the form of Trojan operators that evade conventional validation yet cause misclassifications on targeted deployment hardware. Our results show that implementation precision bugs constitute a concrete security threat for deployed deep learning systems, necessitating rigorous integrity checks.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3832573",
@@ -2846,7 +2324,7 @@
   {
     "title": "Angelfish: Leader, DAG, or Anywhere in Between",
     "author": "Yu, Qianyu and Losa, Giuliano and Shrestha, Nibesh and Wang, Xuechao",
-    "abstract": "无摘要",
+    "abstract": "To maximize performance, many modern blockchain systems rely on eventually-synchronous, Byzantine fault-tolerant (BFT) consensus protocols. Two protocol designs have emerged in this space: protocols that minimize latency using a leader that drives both data dissemination and consensus, and protocols that maximize throughput using a separate, asynchronous data dissemination layer. Recent protocols such as Partially-Synchronous Bullshark and Sailfish combine elements of both approaches by using a DAG to enable parallel data dissemination and a leader that paces DAG formation. This improves latency while achieving state-of-the-art throughput. Yet the latency of leader-based protocols is still better under moderate loads, which are common in practice. We present Angelfish, a hybrid protocol that adapts smoothly across this design space, from leader-based to Sailfish-like DAG-based consensus. Angelfish lets a dynamically adjusted subset of parties use best-effort broadcast to issue lightweight votes instead of reliably broadcasting costlier DAG vertices. This reduces communication, helps lagging nodes catch up, and lowers latency in practice compared to prior DAG-based protocols. Our empirical evaluation shows that Angelfish attains state-of-the-art peak throughput while significantly lowering latency under moderate throughput, delivering the best of both worlds.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3832607",
@@ -2891,7 +2369,7 @@
   {
     "title": "Can Small Language Models Reliably Resist Jailbreak Attacks? A Comprehensive Evaluation",
     "author": "Wang, Zhibo and Zhang, Wenhui and Xu, Huiyu and He, Zeqing and Zhu, Ziqi and Ren, Kui",
-    "abstract": "无摘要",
+    "abstract": "Small language models (SLMs) have emerged as promising alternatives to large language models (LLMs) due to their low computational demands, enhanced privacy guarantees, and comparable performance in specific domains. Deploying SLMs on edge devices, such as smartphones and smart vehicles, has become a growing trend. However, the security implications of SLMs have not received as much attention as those of LLMs, particularly concerning the significant jailbreak threats they face. In this paper, we conduct the first systematic empirical study of SLMs' vulnerabilities to jailbreak attacks. Through systematic evaluation on 59 SLMs from 15 mainstream SLM families against 12 state-of-the-art jailbreak methods, we demonstrate that 61.0% of evaluated SLMs show an average ASR of more than 40% under jailbreak attacks and 37.3% of them have an ASR of more than 50% on direct harmful queries. Through correlation analysis, we identify that SLM vulnerabilities are closely related to training details (e.g., training dataset and method) rather than model size scaling. We further evaluate five defenses for jailbreak attacks, revealing that prompt-level defenses remain inconsistent across SLMs and attack methods, while model-level defense improves robustness against similar attacks yet generalizes poorly to multi-turn attacks such as Crescendo, highlighting the urgent need for security-by-design approaches in SLM development.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3832612",
@@ -2927,7 +2405,7 @@
   {
     "title": "The SecureDrop Protocol: End-to-End Encrypted Whistleblowing for All",
     "author": "Berra, Giulio and Linker, Felix and Maier, Luca and Myers, Cory Francis and Paterson, Kenneth G. and Shane, Rowen and Veitch, Shannon",
-    "abstract": "无摘要",
+    "abstract": "Confidential sources are vital for investigative journalism and thus for holding those in power to account. However, sources often face great risks to their privacy and safety. SecureDrop is a system that enables sources to anonymously contact journalists, including at major news organisations around the world. Despite its widespread use, the current design requires physical servers hosted on premises. While cloud-based deployment would alleviate this burdensome requirement and improve SecureDrop's usability and accessibility, it would also introduce new threats to security that are not addressed by the current design. In particular, a lack of end-to-end encryption presents serious risks in the event that a cloud service provider is coerced into revealing information. In this work, we present and formally analyse a new protocol for SecureDrop which addresses the challenges of off-premises deployment. Our protocol composes an encryption scheme with hybrid post-quantum guarantees and an identity-hiding message-fetching mechanism to provide strong anonymity guarantees. In contrast to existing systems, we minimise incriminating evidence against whistleblowers by providing message-level deniability and by having sources remain stateless. Our formal security analysis combines the Tamarin prover for symbolic analysis and game-based proofs for computational analysis. Finally, our benchmarks demonstrate that the protocol achieves practical levels of performance in a browser context. The Freedom of the Press Foundation plans to deploy the new protocol, with integration efforts beginning in 2026.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3832616",
@@ -3008,7 +2486,7 @@
   {
     "title": "Melior, Verifiable Mixed-Integer Programming via zkSNARKs",
     "author": "Qu, Wenjie and Jiang, Yanze and Guo, Yanpei and Zhang, Jiaheng",
-    "abstract": "无摘要",
+    "abstract": "Mixed-integer linear programming (MILP) is a foundational tool for modeling complex decision-making problems across domains such as logistics, finance, healthcare, and network planning. While modern solvers can efficiently handle large and intricate MILP instances, they are typically deployed as black boxes, offering little transparency or auditability of their outputs. This limitation is particularly problematic in Optimization-as-a-Service settings, where users must trust remote solvers to return correct and optimal solutions. Although zero-knowledge proofs (ZKPs) provide a natural mechanism for verifiable computation without revealing sensitive information, directly applying general-purpose zkSNARKs to prove the full execution of MILP solvers is computationally infeasible due to the complexity and dynamism of solver internals. In this work, we present a specialized zero-knowledge verification framework for MILP solutions that avoids proving the entire solver execution. Instead, we certify optimality by proving solution feasibility, the validity of lower bounds at leaf nodes of a branch-and-bound tree, and the consistency of branching decisions, without revealing the solver's proprietary search strategy. To enable this approach, we introduce new techniques for zero-knowledge certification of linear programming infeasibility, node-bound correctness, and lightweight verification of branch-and-bound tree structure. We implement our system and evaluate it on standard MILP benchmark instances. Experimental results show that proof generation incurs only modest overhead relative to the solver runtime—for example, requiring only 3.1× the solver runtime for an instance with 23,970 variables and 16,765 constraints.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3832625",
@@ -3215,7 +2693,7 @@
   {
     "title": "How to Back Up High-Value Secret Keys",
     "author": "Garg, Sanjam and Glaeser, Noemi and Jain, Abhishek and Lodder, Michael and Montgomery, Hart",
-    "abstract": "无摘要",
+    "abstract": "Consider a cryptocurrency exchange that secures the bulk of its reserves under a small set of keys, each of which is only used to transfer cryptocurrency once a year; or the backup codes for an account login or a password manager, which are again rarely used but provide access to crucial systems or information. Securing such infrequently-used high-value secrets is crucial, but existing solutions, such as threshold wallets and 'cold' (offline) wallets, are unsatisfactory. In this work, we envision a system that allows users to conveniently back up their rarely-used, high-value keys. This new setting necessitates a novel set of design requirements. Specifically: •We allow user keys to be threshold secret-shared among a large number of custodians where each custodian wallet comprises of a hot (i.e., online) and a cold (i.e., offline) portion. The cold part of the wallet is not touched during the backup process (thus, it is independent of the number of system users) but must be accessed for recovery. •We provide a mechanism to continually assure users that their keys are safely stored. This feature is critical because our system is not designed for frequent key use. We also enable proactive key refresh.• Finally, in our approach, restoring a backed-up key is equivalent to generating a signature. Thus, signatures made by users of this system should look the same as ''normal'' signatures to avoid exposing holders of high-value keys to targeted attacks. Based on these requirements, we develop new security definitions and a UC-secure protocol that implements threshold BLS signatures in our new model. Our protocol is practically efficient for the envisioned large numbers of custodians: for a 67-out-of-100 threshold configuration, creating a new backup takes 10s, while recovery takes less than 2ms.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3832658",
@@ -3557,7 +3035,7 @@
   {
     "title": "Timing Games in Responsive Consensus Protocols",
     "author": "Alpturer, Kaya and Babel, Kushal and Saraf, Aditya",
-    "abstract": "无摘要",
+    "abstract": "Optimistic responsiveness -- the ability of a consensus protocol to operate at the speed of the network -- is widely used in consensus protocol design to optimize latency and throughput. However, blockchain applications incentivize validators to play timing games by strategically delaying their proposals, since increased block time correlates with greater rewards. Consequently, it may appear that responsiveness (even under optimistic conditions) is impossible in blockchain protocols. In this work, we develop a model of timing games in responsive consensus protocols and find a prisoner's dilemma structure, where cooperation (proposing promptly) is in the validators' best interest, but individual incentives encourage validators to delay proposals selfishly. To attain desirable equilibria, we introduce dynamic block rewards that decrease with round time to explicitly incentivize faster proposals. Delays are measured through a voting mechanism, where other validators vote on the current leader's round time. By carefully setting the protocol parameters, the voting mechanism allows validators to coordinate and reach the cooperative equilibrium, benefiting all through a higher rate-of-reward. Thus, instead of responsiveness being an unattainable property due to timing games, we show that responsiveness itself can promote faster block proposals. One consequence of moving from a static to dynamic block reward is that validator utilities become more sensitive to latency, worsening the gap between the best- and worst-connected validators. Our analysis shows, however, that this effect is minor in both theoretical latency models and simulations based on real-world networks.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3832696",
@@ -3602,7 +3080,7 @@
   {
     "title": "CameraBlinder: Blinding Wireless Security Cameras Using a Low-Power Laser",
     "author": "He, Yan and Huang, Guanchong and Liu, Yao and Fang, Song",
-    "abstract": "无摘要",
+    "abstract": "By providing real-time surveillance and recording capabilities, wireless security cameras help deter criminal activities, enhance overall safety, and offer valuable evidence in the event of an incident. To achieve round-the-clock monitoring, wireless cameras have a daytime working mode that utilizes natural light, and a nighttime working mode that broadcasts infrared (IR) light for illuminance in dark environments. The automatic switch between these modes is based on measured light intensities intercepted by their embedded light sensors. We discover that this automatic switch mechanism can be manipulated. By combining laser manipulation and wireless traffic analysis, we implement CameraBlinder, a novel system that can blind wireless security cameras. Particularly, a low-power laser light can stealthily trigger the camera to switch into daytime mode at night and then turn off the IR light, blinding the camera. Meanwhile, the mode switch brings a corresponding change in wireless traffic patterns that can be observed to identify when the camera has been blinded. We perform real-world experiments across 22 camera models to verify the attack's effectiveness and efficiency. Notably, CameraBlinder can be successfully launched from a distance of up to 150 m.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3832701",
@@ -3629,7 +3107,7 @@
   {
     "title": "Accelerating Multiparty Noise Generation Using Lookups",
     "author": "Meisingseth, Fredrik and Rechberger, Christian and Schmid, Fabian",
-    "abstract": "无摘要",
+    "abstract": "We propose a novel method for using lookup tables (LUTs) in multiparty noise sampling, allowing smaller and/or fewer LUTs compared to previous work (Franzese et al., CCS'25, and Kii et al., PETS'25), leading to efficiency improvements of several orders of magnitude. This is primarily achieved by not evaluating the LUTs at uniformly random indices but rather using a non-uniform index distribution that can be sampled efficiently. Our method is largely distribution-agnostic, and we demonstrate its flexibility by approximating the discrete Laplace and Gaussian distributions (for a wide range of parameters) to a negligible statistical distance. Our concrete implementation, based on 3-party replicated secret sharing, achieves sub-kilobyte communication and millisecond-level computation. Amortized over 1000 discrete Laplace or Gaussian (? ?eq 1\\,000) samples, we require just 300 bytes of communication (constituting over two orders of magnitude less communication than all previous work) and under 2 ms per party in the semi-honest setting, in all considered network configurations. With recently proposed batched multiplication checks, the malicious setting adds less than 1 byte and 5 ms per sample (amortized). Offering potential independent value, our open-source implementation also extends LUT communication trade-offs (Morita et al., USENIX'25), thus enabling more efficient evaluation of larger LUTs. Further, the merits of our sampling method are not contingent on the above MPC setting, and we give analytical performance estimations for use with other MPC machinery, which indicate that it is widely a competitive alternative, especially for somewhat concentrated distributions.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3832705",
@@ -3728,7 +3206,7 @@
   {
     "title": "Lether: Practical Post-Quantum Account-Based Private Blockchain Payments",
     "author": "Wang, Hongxiao and Esgin, Muhammed F. and Steinfeld, Ron and Yiu, Siu-Ming",
-    "abstract": "无摘要",
+    "abstract": "We introduce Lether, the first practical account-based private blockchain payment protocol based on post-quantum lattice assumptions, following the paradigm of Anonymous Zether (FC '19, IEEE S&P '21). The main challenge in building such a protocol from lattices lies in the absence of core building blocks: unbounded-level additively-homomorphic multi-message multi-recipient public key encryption (mmPKE), and event-oriented linkable ring signatures with support for multiple tags (events). To address these issues, we propose a verifiable refreshable additively-homomorphic mmPKE scheme and a plug-and-play event-oriented linkable tag scheme from lattices. We believe both to be of independent interest. To achieve unbounded-level homomorphic evaluation in the lattice-based setting without relying on heavy techniques such as bootstrapping or large moduli (e.g., over 60 bits) in fully homomorphic encryption (FHE), we introduce a simple yet blockchain-friendly mechanism called refresh. Namely, each user is required to verifiably refresh their account after a certain number of transactions. With our tailored parameter settings, the amortized per-refresh costs of communication and computation are only about 1.3% and 1.5%, respectively, of the cost of a transaction. We also optimize the implementation of the LNP22 lattice-based zero-knowledge proof system (Crypto '22) in the LaZer library (CCS '24) to support efficient batching of various proof components. Overall, for a typical transaction, the total communication cost is about 68 KB, with the associated zero-knowledge proof accounting for about 51 KB of this total. Proof generation and verification each take a fraction of a second on a standard PC. As an additional contribution, we formalize new definitions for Anonymous Zether-like protocols that more accurately capture real-world blockchain settings. These definitions are generic and are expected to benefit the broader development of account-based private blockchain payment protocols beyond just lattice settings.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3832716",
@@ -3782,7 +3260,7 @@
   {
     "title": "Compiler Provenance as a Service: Decoupled Identification for Composite Provenance and Operational Resilience",
     "author": "Gao, Han and Bianchi, Antonio and Celik, Z. Berkay and Tian, Dave (Jing)",
-    "abstract": "无摘要",
+    "abstract": "Compiler provenance aims to identify the compiler toolchain used to produce a binary, serving as a fundamental capability for binary analysis, forensics, and supply chain security. Prior studies implicitly formulate the problem as a static, one-shot classification task. Such a formulation breaks down in real-world settings, where compiler ecosystems evolve continuously, and adversaries can adaptively probe provenance logic. Furthermore, some work adopts a single-origin assumption and fails to handle binaries produced by mixed toolchains, creating blind spots in supply chain auditing. In this paper, we study compiler provenance in real-world settings, shifting the paradigm from a static classification to a continuous service. We present S4, a practical provenance system built upon decoupled statistical signatures. By encapsulating each compiler as an independent identification unit, S4 ensures incremental stability with low and controllable drift when new compilers are integrated and enables localized refinement without affecting existing units. Independent signatures provide composable evidence for composite provenance; combined with a dual-scale analysis, S4 surfaces both primary and secondary provenance in mixed-toolchain binaries. To defend against emerging threats to provenance systems, we design a moving target defense based on randomized featurization, which limits the exposure of stable features on each query to prevent adversaries from identifying critical features by adaptive probing. We evaluate S4 across a wide range of compiler versions, covering all standard optimization levels. S4 matches state-of-the-art accuracy on single-toolchain binaries and reliably handles mixed-toolchain binaries. Beyond accuracy, S4 exhibits operational resilience through incremental stability, localized refinement, and resilience to typical adaptive probing attacks. The decoupled design inherently supports explainability, providing statistical evidence to facilitate debugging and trust in security applications.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3832722",
@@ -4041,24 +3519,6 @@
     "comment": ""
   },
   {
-    "title": "POSTER: From Signals to Risk: Taxonomy-Guided Mapping of Security-Relevant Signals in Open-Source MCP Servers",
-    "author": "Chen, Yixin and Wang, Shuai and Li, Wenhao",
-    "abstract": "The Model Context Protocol (MCP) lets LLM agents connect to files, databases, APIs, developer tools, and browser automation through a common tool interface. Its convenience and rapid adoption have made it an increasingly important integration layer for agentic systems. However, MCP servers often expose security-sensitive capabilities, creating new risk surfaces where LLM tool invocations interact with real-world resources. To characterize the security landscape of open-source MCP projects, we build a lightweight taxonomy of 7 risk signals and 7 security-practice signals, and conduct an early measurement of GitHub MCP servers. We examine the HEAD versions of 6,332 MCP repositories and further review 68 repositories prioritized by our R4 triage label, which captures high-risk capability combinations lacking observable security-practice evidence. Our results reveal widespread security-sensitive capability exposure: 87% of projects enable command execution, high-impact writes, or runtime control, while only 16.4% show allowlist control evidence. This indicates uneven security practices among open-source MCP servers, where adoption has outpaced basic safety-control documentation and implementation.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846460",
-    "comment": ""
-  },
-  {
-    "title": "POSTER: Auditable and Fault-Tolerant Choreographic Cloud Services via Distributed Effects",
-    "author": "Ionescu, Alex and Russo, Alejandro",
-    "abstract": "Data clean rooms (DCRs) are the cloud industry's answer to confidential multi-party data sharing under regulations such as GDPR and the EU Data Act, yet their trustworthiness hinges on hand-written distributed code: developers must weave audit logging and fault recovery into message-passing protocols without breaking the confidentiality and deadlock-freedom properties that make the protocols trustworthy in the first place. Choreographic programming derives the distributed implementation from one global protocol description, guaranteeing deadlock-freedom by construction, but existing frameworks hide local side-effects behind an opaque effect layer, leaving critical concerns such as auditing and fault recovery outside any formal guarantee. We present DEChor, a choreographic framework that lifts local effects into first-class distributed effects through a generic expose/embed interface, so a single global program can orchestrate communication, accumulate per-participant audit trails, and recover from per-participant failures without subverting the choreographic discipline. We prove that endpoint projection remains deadlock-free in the presence of distributed effects, and we deploy a healthcare-style DCR choreography on the Google Kubernetes Engine with up to 100~participants---to our knowledge the first deployment of a choreographic program on a public cloud---measuring that the distributed-effect machinery adds no measurable runtime overhead. The poster presents the design, formal guarantees, and the cloud deployment evaluation of DEChor, and invites discussion on threat models and auditing architectures for regulated multi-party computation services.",
-    "year": "2026",
-    "publication": "ccs",
-    "link": "https://doi.org/10.1145/3830454.3846461",
-    "comment": ""
-  },
-  {
     "title": "BeaverDam: A Post-Quantum Threshold Key Recovery Protocol from a One-Time Threshold Oblivious Random Function",
     "author": "Auerbach, Benedikt and Katsumata, Shuichi and Takemure, Kaoru and Tucker, Ida",
     "abstract": "Secure backups are a practical necessity of E2EE messaging apps, typically relying on password-protected key-recovery (PPKR) protocols. These allowusers to turn a human-memorable password into a cryptographic key with the help of a server. Recently, Signal and Juicebox proposed threshold PPKR (tPPKR) protocols, removing the trust on a centralized server. Unfortunately, known solutions are only classically secure, lagging behind the shift toward postquantum (PQ), or to be more precise, hybrid secure E2EE. We present BeaverDam, a novel tPPKR protocol that is PQ secure with efficiency close to existing classical protocols. It also easily extends to hybrid security, standing as the first concretely efficient hybrid-secure tPPKR protocol. BeaverDam relies on a new primitive we introduce — one-time threshold oblivious random functions (tORF). Unlike full-fledged OPRFs, which are notoriously difficult to construct in a PQ-secure manner, one-time tORF offers weaker but sufficient security guarantees tailored to the tPPKR setting. We then construct an efficient one-time tORF called Beaver, inspired by multi-party computation (MPC) techniques. Owing to the one-time feature, we only need to securely compute a 2- wise independent hash function, making our protocol very efficient. We conclude by presenting a practical instantiation of BeaverDam and comparing its performance to state-of-the-art classical tPPKR protocols, namely Signal's SVR3 and Juicebox. We then construct an efficient one-time tORF called Beaver, inspired by multi-party computation (MPC) techniques. Owing to the one-time feature, we only need to securely compute a 2-wise independent hash function, making our protocol very efficient. We conclude by presenting a practical instantiation of BeaverDam and comparing its performance to state-of-the-art classical tPPKR protocols, namely Signal's SVR3 and Juicebox.",
@@ -4079,7 +3539,7 @@
   {
     "title": "Where Have All the Firewalls Gone? Security Consequences of Residential IPv6 Transition",
     "author": "Rye, Erik and Levin, Dave and Beverly, Robert",
-    "abstract": "无摘要",
+    "abstract": "IPv4 NAT has limited the spread of IoT botnets considerably by default-denying bots' incoming connection requests to in-home devices unless the owner has explicitly allowed them. As the Internet transitions to majority IPv6, however, residential connections no longer require the use of NAT. This paper therefore asks: has the transition from IPv4 to IPv6 ultimately made residential networks more vulnerable to attack, thereby empowering the next generation of IPv6-based IoT botnets? To answer this question, we introduce a large-scale IPv6 scanning methodology that, unlike those that rely on computationally intensive algorithms, can be run on low-resource devices common in IoT botnets. We use this methodology to perform the largest-scale measurement of IPv6 residential networks to date, and compare which devices are publicly accessible to comparable IPv4 networks. We received responses from 93,832,220 distinct IPv6 addresses, 14,901,892 of which are inside of residential networks (i.e., not the external-facing gateway IP). These residential network internal addresses span 4,412 ASes across 144 countries. These responses come from protocols commonly exploited by IoT botnets (including telnet and FTP), as well as protocols typically associated with end-user devices (including iPhone-Sync and IPP). Compared with IPv4, we reach 11x more HP printers over IPv6 than Shodan finds across the entire IPv4 Internet, and thousands of iPhones and smart lights whose services IPv4 NAT made unreachable by default. Collectively, our results show that NAT has indeed acted as the de facto firewall of the Internet, and the IPv4-to-IPv6 transition of residential networks is opening up new devices to attack. Finally, we discuss potential mitigations to prevent in-home network reachability as IPv6 adoption continues to grow.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3846582",
@@ -4367,7 +3827,7 @@
   {
     "title": "Credit Without Debit: Formal Verification of Banking Payment Systems",
     "author": "Malik, Ali Hamza and Raza, Muhammad Taqi",
-    "abstract": "无摘要",
+    "abstract": "Banking payment systems, handling trillions of dollars annually, are widely assumed to provide strong security and access-control guarantees as transfers result in permanent movement of funds and are governed by strict operational rules. In this paper, we present a formal model of Automated Clearing House (ACH) payment processing that captures the delayed and asynchronous nature of transfers, the decentralized control of consumer accounts, and the temporary states visible to users before settlement. Using a model-based testing framework, we analyze whether fundamental guarantees such as authorization hold throughout a payment transfer's lifecycle. Our analysis reveals vulnerabilities in institutional choices permitted by Nacha rules: treating authorization as a one-time check and exposing provisional credits before access control and settlement complete. We identify ACH security flaws that lead to a new class of attacks which we label Credit-Without-Debit (CWD) for which we find three instances in practice, and validate them empirically in live U.S. banks and third-party financial platforms. We disclosed our findings and proposed remedies to all affected institutions. Follow-up testing at those institutions confirms that these instances are no longer possible.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3846614",
@@ -4925,7 +4385,7 @@
   {
     "title": "Tricycle: Private Transformer Inference with Tricyclic Encodings",
     "author": "Lim, Lawrence and Kalagi, Vikas and Novick, Julia and Liu, Jiaming and Agrawal, Divyakant and El Abbadi, Amr",
-    "abstract": "无摘要",
+    "abstract": "The growing deployment of large language models (LLMs) in privacy-sensitive settings demands inference mechanisms that preserve data confidentiality. Homomorphic encryption (HE) offers a principled solution by enabling computation directly on encrypted data; however, existing solutions struggle to scale to full LLMs. We present Tricycle, a system for efficient private transformer inference. At its core, Tricycle introduces tricyclic encodings, a novel packing scheme that enables batch matrix multiplications with optimal multiplicative depth while naturally supporting multi-head attention. We demonstrate that Tricycle's matrix multiplications are particularly amenable for integration with other optimizations including Baby-Step Giant-Step optimizations, optimized block matrix multiplications, lazy relinearization, and complexification, which significantly improve performance. We further introduce statistical max estimation, a lightweight method for stabilizing softmax under HE. We implement Tricycle end-to-end on a GPU-accelerated CKKS pipeline and evaluate it on BERT models. For BERT-Base with 128 tokens, Tricycle achieves 100.5 seconds latency on a single GPU, yielding 6× and 3.4× speedups over prior state-of-the-art systems, Thor and Powerformer, respectively. These results demonstrate that careful design of packing, algorithms, and optimizations can significantly reduce the cost of private LLM inference, bringing practical deployment closer to reality.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3846818",
@@ -4988,7 +4448,7 @@
   {
     "title": "Trustworthy LLM Unlearning and Beyond",
     "author": "Xu, Xiaoyu",
-    "abstract": "无摘要",
+    "abstract": "Large language models (LLMs) can retain personal, copyrighted, or harmful information that may later require removal. My dissertation studies trustworthy LLM unlearning as an integrated process of specifying the forgetting target, performing robust single and continual deletion while preserving capabilities, and verifying forgetting through representation diagnostics and recovery tests. My work develops dual-granularity target construction, utility-preserving deletion, and recovery-based verification for these stages. A complementary SoK organizes safety forgetting across benchmarks, algorithms, and evaluation, while identifying behavior probing, graceful forgetting, and model regularization as functional uses. Future work will formulate retraining-based verification criteria and extend the framework to agents whose state spans model weights, memory, retrieval, tools, and interaction histories.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3846925",
@@ -5087,7 +4547,7 @@
   {
     "title": "Knock, Knock: Who's There? Towards Adversary-Aware Adaptive Cyber-Deception",
     "author": "Safargalieva, Anastasia",
-    "abstract": "无摘要",
+    "abstract": "Cyber-deception misleads attackers to protect systems, but it has traditionally assumed a fixed adversary, usually a human, occasionally a script. AI-driven agents are emerging as a new adversary class, and the absence of ground truth makes identifying the agent behind an interaction difficult. This dissertation investigates adversary-aware deception that infers an operational adversary profile and adapts accordingly. Preliminary results show that deception measurably affects attacker behaviour, that activity that does not resemble conventional automation can be isolated without ground truth, and that AI agents are both susceptible to deception and identifiable through stable behavioural fingerprints. The remaining work composes these into a system that infers an operational adversary profile and selects a deception strategy accordingly.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3846937",
@@ -5195,7 +4655,7 @@
   {
     "title": "8th Workshop on CPS&IoT Security and Privacy (CPSIoTSec)",
     "author": "Saxena, Neetesh and Mashima, Daisuke",
-    "abstract": "无摘要",
+    "abstract": "The 8th Joint Workshop on CPS & IoT Security and Privacy is set to take place in The Hague, Netherlands, on November 15, 2026, in conjunction with the ACM Conference on Computer and Communications Security (CCS'26). This workshop marks the amalgamation of two workshops held in 2019: one focused on the security and privacy of cyber-physical systems, while the other one centered on the security and privacy of IoT. The primary objective of this workshop is to create a collaborative forum that brings together academia, industry experts, and governmental entities, encouraging them to contribute cutting-edge research, share demonstrations or hands-on experiences, and engage in discussions. This year, our call for contributions encompassed a broad spectrum, including full research papers, work-in-progress submissions, and one-page abstracts. The workshop attracted 44 submissions in total and the workshop program includes 14 accepted full/short papers on the security and privacy of CPS/IoT. Furthermore, the workshop will feature a distinguished keynote presentation from Prof. Nils Ole Tippenhauer offering deep insights into the latest developments, challenges, and emerging trends in cyber security. The complete CPSIoTSec'26 workshop proceedings are available at https://doi.org/10.1145/3830454.3847009.",
     "year": "2026",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3830454.3847009",
