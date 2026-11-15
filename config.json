@@ -1,5 +1,10 @@
 {
     "json_files": [
+        "json/security-2026.json",
+        "json/ccs-2026.json",
+        "json/icse-2026.json",
+        "json/ase-2026.json",
+        "json/fse-2026.json",
         "json/security-2025.json",
         "json/security-2024.json",
         "json/security-2023.json",
