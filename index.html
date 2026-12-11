@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>安全顶会论文搜索</title>
+    <title>Security Top Conference Paper Search</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -71,38 +71,38 @@
         <button id="langSwitch" onclick="toggleLanguage()">Show in English</button>
     </div>
 
-    <h1 id="mainTitle">安全顶会论文搜索</h1>
+    <h1 id="mainTitle">Security Top Conference Paper Search</h1>
     
-    <input type="text" id="titleAbstractInput" placeholder="正则搜索标题和摘要...">
-    <input type="text" id="authorInput" placeholder="基于作者搜索...">
-    <input type="number" id="yearInput" placeholder="只搜索某年以后的论文...">
-    <button onclick="filterTable()" id="searchButton">搜索</button>
-    <div id="resultCount" class="result-count">筛选命中：0</div>
+    <input type="text" id="titleAbstractInput" placeholder="Regex search titles and abstracts...">
+    <input type="text" id="authorInput" placeholder="Search by author...">
+    <input type="number" id="yearInput" placeholder="Only search papers after a certain year...">
+    <button onclick="filterTable()" id="searchButton">Search</button>
+    <div id="resultCount" class="result-count">Matched papers: 0</div>
 
     <div class="checkbox-container">
-        <button onclick="selectAll()" id="selectAllButton">全选</button>
-        <button onclick="deselectAll()" id="deselectAllButton">全不选</button>
+        <button onclick="selectAll()" id="selectAllButton">Select All</button>
+        <button onclick="deselectAll()" id="deselectAllButton">Deselect All</button>
         <div id="publicationFilters"></div>
     </div>
 
     <table id="resultsTable">
         <thead>
             <tr>
-                <th id="indexHeader">序号</th>
-                <th id="titleHeader">标题</th>
-                <th id="abstractHeader">摘要</th>
-                <th id="authorHeader">作者</th>
-                <th id="yearHeader" class="sortable" onclick="toggleSort()">年份</th>
-                <th id="publicationHeader">发表刊物</th>
-                <th id="linkHeader">链接</th>
+                <th id="indexHeader">Index</th>
+                <th id="titleHeader">Title</th>
+                <th id="abstractHeader">Abstract</th>
+                <th id="authorHeader">Author</th>
+                <th id="yearHeader" class="sortable" onclick="toggleSort()">Year</th>
+                <th id="publicationHeader">Publication</th>
+                <th id="linkHeader">Link</th>
             </tr>
         </thead>
         <tbody id="resultsBody">
-            <!-- 结果将填充到这里 -->
+            <!-- Results are rendered here -->
         </tbody>
     </table>
     <div class="load-more-container">
-        <button onclick="loadMoreRows()" id="loadMoreButton" style="display: none;">加载更多</button>
+        <button onclick="loadMoreRows()" id="loadMoreButton" style="display: none;">Load More</button>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.4.4/lz-string.min.js"></script>
@@ -114,6 +114,7 @@
         const FIRST_BATCH_FILE_COUNT = 6;
         const BACKGROUND_BATCH_FILE_COUNT = 4;
         const publicationMap = new Map();
+        const CACHE_VERSION = 'v2';
         let currentLanguage = localStorage.getItem('language') || 'en';
         let currentSortOrder = 'desc';
 
@@ -200,12 +201,12 @@
 
         function storeData(file, data) {
             const compressedData = LZString.compress(JSON.stringify(data));
-            localStorage.setItem(file, compressedData);
+            localStorage.setItem(`${CACHE_VERSION}:${file}`, compressedData);
         }
 
         function getData(file) {
             try {
-                const compressedData = localStorage.getItem(file);
+                const compressedData = localStorage.getItem(`${CACHE_VERSION}:${file}`);
                 if (!compressedData) {
                     return null;
                 }
@@ -275,7 +276,7 @@
             }
 
             const trimmedLink = link.trim();
-            if (!trimmedLink || trimmedLink === '无链接') {
+            if (!trimmedLink || trimmedLink === 'No link') {
                 return false;
             }
 

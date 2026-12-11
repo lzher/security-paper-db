@@ -31,11 +31,11 @@ def main(a):
         if doi in seen or not i.get('title'): continue
         seen.add(doi)
         au = ' and '.join(f"{x.get('family','')}, {x.get('given','')}".strip(', ') for x in i.get('author', []))
-        out.append({'title': html.unescape(re.sub(r'<[^>]+>', '', i['title'][0])).strip(), 'author': au or '无作者信息',
-                    'abstract': clean_abs(i.get('abstract')) or '无摘要', 'year': a.year, 'publication': a.publication,
+        out.append({'title': html.unescape(re.sub(r'<[^>]+>', '', i['title'][0])).strip(), 'author': au or 'No author info',
+                    'abstract': clean_abs(i.get('abstract')) or 'No abstract', 'year': a.year, 'publication': a.publication,
                     'link': 'https://doi.org/' + doi, 'comment': ''})
     json.dump(out, open(f'{a.publication}-{a.year}.json' if not a.out else a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
-    print(len(out), 'papers; no abstract:', sum(o['abstract'] == '无摘要' for o in out))
+    print(len(out), 'papers; no abstract:', sum(o['abstract'] == 'No abstract' for o in out))
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()

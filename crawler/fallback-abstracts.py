@@ -1,4 +1,4 @@
-# Fallback abstract fill for "无摘要" items: Semantic Scholar (DOI batch) -> arXiv (title search) -> OpenAlex (title search).
+# Fallback abstract fill for "No abstract" items: Semantic Scholar (DOI batch) -> arXiv (title search) -> OpenAlex (title search).
 # usage: fallback-abstracts.py file.json
 import sys, json, re, time, requests
 
@@ -6,7 +6,7 @@ def norm(s): return re.sub(r'[^a-z0-9]', '', s.lower())
 
 f = sys.argv[1]
 d = json.load(open(f, encoding='utf-8'))
-miss = [x for x in d if x['abstract'] == '无摘要']
+miss = [x for x in d if x['abstract'] == 'No abstract']
 stat = {'s2': 0, 'arxiv': 0, 'oa': 0}
 
 # 1) Semantic Scholar batch by DOI
@@ -28,7 +28,7 @@ for k in range(0, len(valid), 100):
             x['abstract'] = res['abstract'].strip(); stat['s2'] += 1
 
 # 2) arXiv + 3) OpenAlex by title
-for x in [x for x in d if x['abstract'] == '无摘要']:
+for x in [x for x in d if x['abstract'] == 'No abstract']:
     t = x['title']
     try:
         r = requests.get('http://export.arxiv.org/api/query', params={'search_query': 'ti:"%s"' % re.sub(r'[^\w\s]', ' ', t), 'max_results': 3}, timeout=40)
@@ -39,7 +39,7 @@ for x in [x for x in d if x['abstract'] == '无摘要']:
     except Exception as ex:
         print('arxiv err', ex)
     time.sleep(3)
-    if x['abstract'] != '无摘要': continue
+    if x['abstract'] != 'No abstract': continue
     try:
         r = requests.get('https://api.openalex.org/works', params={'search': t, 'per_page': 3, 'select': 'title,abstract_inverted_index'}, timeout=40)
         for w in r.json().get('results', []):
@@ -51,4 +51,4 @@ for x in [x for x in d if x['abstract'] == '无摘要']:
     time.sleep(0.5)
 
 json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
-print(f, stat, 'still missing:', sum(x['abstract'] == '无摘要' for x in d))
+print(f, stat, 'still missing:', sum(x['abstract'] == 'No abstract' for x in d))

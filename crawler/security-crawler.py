@@ -6,60 +6,60 @@ import json
 from tqdm import tqdm
 
 def main(target_url, keyword, year, publication):
-    # 发送请求获取页面内容
+    # Fetch the listing page
     response = requests.get(target_url)
     soup = BeautifulSoup(response.text, 'html.parser')
 
-    # 提取特定链接
-    links = soup.find_all('a', href=True)  # 找到所有链接
-    specific_links = [link['href'] for link in links if keyword in link['href']]  # 根据关键字筛选链接
+    # Collect matching links
+    links = soup.find_all('a', href=True)  # Find all links
+    specific_links = [link['href'] for link in links if keyword in link['href']]  # Keep links containing the keyword
 
-    # 去重集合
+    # Set for de-duplication
     visited_links = set()
 
-    # 存储所有结果的列表
+    # List of all results
     results = []
 
-    # 遍历特定链接，提取信息，并显示进度条
-    for link in tqdm(specific_links, desc="正在爬取链接", unit="链接"):
-        full_link = urljoin(target_url, link)  # 使用urljoin处理相对链接
+    # Visit each link, extract info, show progress bar
+    for link in tqdm(specific_links, desc="Crawling links", unit="link"):
+        full_link = urljoin(target_url, link)  # Resolve relative links with urljoin
 
-        # 检查链接是否已访问过
+        # Skip already visited links
         if full_link in visited_links:
             continue
 
-        # 标记为已访问
+        # Mark as visited
         visited_links.add(full_link)
 
         try:
             link_response = requests.get(full_link)
-            link_response.raise_for_status()  # 检查请求是否成功
+            link_response.raise_for_status()  # Ensure the request succeeded
             link_soup = BeautifulSoup(link_response.text, 'html.parser')
 
-            # 提取所需的信息
+            # Extract required info
             if publication == 'security':
-                title = link_soup.select_one('#page-title').get_text(strip=True) if link_soup.select_one('#page-title') else '无标题'
-                abstract = link_soup.select_one('.field-name-field-paper-description').get_text(strip=True) if link_soup.select_one('.field-name-field-paper-description') else '无摘要'
-                author = link_soup.select_one('.field-name-field-paper-people-text').get_text(strip=True) if link_soup.select_one('.field-name-field-paper-people-text') else '无作者信息'
+                title = link_soup.select_one('#page-title').get_text(strip=True) if link_soup.select_one('#page-title') else 'No title'
+                abstract = link_soup.select_one('.field-name-field-paper-description').get_text(strip=True) if link_soup.select_one('.field-name-field-paper-description') else 'No abstract'
+                author = link_soup.select_one('.field-name-field-paper-people-text').get_text(strip=True) if link_soup.select_one('.field-name-field-paper-people-text') else 'No author info'
             elif publication == 'ccs':
-                title = link_soup.select_one('h1[property=name]').get_text(strip=True) if link_soup.select_one('h1[property=name]') else '无标题'
-                abstract = link_soup.select_one('section#abstract').get_text(strip=True) if link_soup.select_one('section#abstract') else '无摘要'
-                author = link_soup.select_one('div.contributors').get_text(strip=True) if link_soup.select_one('div.contributors') else '无作者信息'
+                title = link_soup.select_one('h1[property=name]').get_text(strip=True) if link_soup.select_one('h1[property=name]') else 'No title'
+                abstract = link_soup.select_one('section#abstract').get_text(strip=True) if link_soup.select_one('section#abstract') else 'No abstract'
+                author = link_soup.select_one('div.contributors').get_text(strip=True) if link_soup.select_one('div.contributors') else 'No author info'
             elif publication == 'ndss':
-                title = link_soup.select_one('h1.entry-title').get_text(strip=True) if link_soup.select_one('h1.entry-title') else '无标题'
-                abstract = link_soup.select_one('div.paper-data').get_text(strip=True) if link_soup.select_one('div.paper-data') else '无摘要'
-                author = link_soup.select_one('div.entry-content strong').get_text(strip=True) if link_soup.select_one('div.entry-content strong') else '无作者信息'
-                # 把author部分替换掉
+                title = link_soup.select_one('h1.entry-title').get_text(strip=True) if link_soup.select_one('h1.entry-title') else 'No title'
+                abstract = link_soup.select_one('div.paper-data').get_text(strip=True) if link_soup.select_one('div.paper-data') else 'No abstract'
+                author = link_soup.select_one('div.entry-content strong').get_text(strip=True) if link_soup.select_one('div.entry-content strong') else 'No author info'
+                # Strip the author part from the abstract
                 abstract = abstract.replace(author, "").strip()
             else:
-                print("不支持的刊物类型")
+                print("Unsupported publication type")
                 break
 
-            if title == "无标题":
-                print(full_link, "无效链接")
+            if title == "No title":
+                print(full_link, "invalid link")
                 continue
 
-            # 构建 JSON 对象
+            # Build JSON object
             result = {
                 'title': title,
                 'abstract': abstract,
@@ -72,25 +72,25 @@ def main(target_url, keyword, year, publication):
             results.append(result)
 
         except requests.RequestException as e:
-            print(f'请求错误: {e} | 链接: {full_link}')
+            print(f'Request error: {e} | link: {full_link}')
 
-    # 保存结果为 JSON 文件
+    # Save results as JSON file
     output_filename = f"{publication}-{year}.json"
     with open(output_filename, 'w', encoding='utf-8') as json_file:
         json.dump(results, json_file, ensure_ascii=False, indent=2)
 
-    print(f"数据已保存到 {output_filename}")
+    print(f"Data saved to {output_filename}")
 
 if __name__ == "__main__":
-    # 创建解析器
-    parser = argparse.ArgumentParser(description='爬取特定URL中的链接并提取信息')
-    parser.add_argument('-t', '--target-url', type=str, required=True, help='目标页面的URL')
-    parser.add_argument('-k', '--keyword', type=str, required=True, help='用于过滤链接的关键词')
-    parser.add_argument('-y', '--year', type=str, required=True, help='发表年份')
-    parser.add_argument('-p', '--publication', type=str, required=True, help='发表刊物/会议')
+    # Create argument parser
+    parser = argparse.ArgumentParser(description='Crawl links on a page and extract paper info')
+    parser.add_argument('-t', '--target-url', type=str, required=True, help='URL of the target page')
+    parser.add_argument('-k', '--keyword', type=str, required=True, help='Keyword used to filter links')
+    parser.add_argument('-y', '--year', type=str, required=True, help='Publication year')
+    parser.add_argument('-p', '--publication', type=str, required=True, help='Publication / venue')
 
-    # 解析命令行参数
+    # Parse command-line arguments
     args = parser.parse_args()
 
-    # 调用主函数
+    # Call main
     main(args.target_url, args.keyword, args.year, args.publication)

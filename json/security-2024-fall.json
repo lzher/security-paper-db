@@ -46,7 +46,7 @@
   },
   {
     "title": "CAMP: Compositional Amplification Attacks against DNS",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "author": "Authors:Huayi Duan, Marco Bearzi, Jodok Vieli, David Basin, Adrian Perrig, and Si Liu,ETH Zürich;Bernhard Tellenbach,Armasuisse",
     "year": "2024",
     "publication": "security",
@@ -370,7 +370,7 @@
   },
   {
     "title": "RustSan: Retrofitting AddressSanitizer for Efficient Sanitization of Rust",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "author": "Authors:Kyuwon Cho, Jongyoon Kim, Kha Dinh Duy, Hajeong Lim, and Hojoon Lee,Sungkyunkwan University",
     "year": "2024",
     "publication": "security",
@@ -640,7 +640,7 @@
   },
   {
     "title": "Rethinking the Security Threats of Stale DNS Glue Records",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "author": "Authors:Yunyi Zhang,National University of Defense Technology and Tsinghua University;Baojun Liu,Tsinghua University;Haixin Duan,Tsinghua University, Zhongguancun Laboratory, and Quan Cheng Laboratory;Min Zhang,National University of Defense Technology;Xiang Li,Tsinghua University;Fan Shi and Chengxi Xu,National University of Defense Technology;Eihal Alowaisheq,King Saud University",
     "year": "2024",
     "publication": "security",
@@ -964,7 +964,7 @@
   },
   {
     "title": "\"But they have overlooked a few things in Afghanistan:\" An Analysis of the Integration of Biometric Voter Verification in the 2019 Afghan Presidential Elections",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "author": "Authors:Kabir Panahi and Shawn Robertson,University of Kansas;Yasemin Acar,Paderborn University;Alexandru G. Bardas,University of Kansas;Tadayoshi Kohno,University of Washington;Lucy Simko,The George Washington University",
     "year": "2024",
     "publication": "security",
@@ -1197,7 +1197,7 @@
     "comment": ""
   },
   {
-    "title": "无标题",
+    "title": "Inf2Guard: An Information-Theoretic Framework for Learning Privacy-Preserving Representations against Inference Attacks",
     "abstract": "Abstract:Machine learning (ML) is vulnerable to inference (e.g., membership inference, property inference, and data reconstruction) attacks that aim to infer the private information of training data or dataset. Existing defenses are only designed for one specific type of attack and sacrifice significant utility or are soon broken by adaptive attacks. We address these limitations by proposing an information-theoretic defense framework, called Inf2Guard, against the three major types of inference attacks. Our framework, inspired by the success of representation learning, posits that learning shared representations not only saves time/costs but also benefits numerous downstream tasks. Generally, Inf2Guard involves two mutual information objectives, for privacy protection and utility preservation, respectively. Inf2Guard exhibits many merits: it facilitates the design of customized objectives against the specific inference attack; it provides a general defense framework which can treat certain existing defenses as special cases; and importantly, it aids in deriving theoretical results, e.g., inherent utility-privacy tradeoff and guaranteed privacy leakage. Extensive evaluations validate the effectiveness of Inf2Guard for learning privacy-preserving representations against inference attacks and demonstrate the superiority over the baselines.",
     "author": "Authors:Sayedeh Leila Noorbakhsh and Binghui Zhang,Illinois Institute of Technology;Yuan Hong,University of Connecticut;Binghui Wang,Illinois Institute of Technology",
     "year": "2024",

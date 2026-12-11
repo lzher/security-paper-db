@@ -9,7 +9,7 @@ import re
 def parse_entries(entries, year, publication):
     results = []
 
-    # 正则表达式用于提取信息
+    # Regex used to extract fields
     entry_pattern = re.compile(
         r'^(?P<authors>.+?),\s+"(?P<title>.+?),".+\n'
         r'doi:.*\n'
@@ -22,13 +22,13 @@ def parse_entries(entries, year, publication):
     for entry in entries.strip().split('\n\n'):
         match = entry_pattern.match(entry)
         if match:
-            # 提取信息
+            # Extract fields
             authors = match.group('authors')
             title = match.group('title')
             abstract = match.group('abstract').strip()
             link = match.group('link').strip()
             
-            # 构建 JSON 对象
+            # Build JSON object
             result = {
                 'author': authors,
                 'title': title,
@@ -43,29 +43,29 @@ def parse_entries(entries, year, publication):
     return results
 
 def main(input_file, year, publication):
-    # 从文件读取输入的条目
+    # Read entries from input file
     with open(input_file, 'r', encoding='utf-8') as file:
         input_data = file.read()
 
-    # 解析输入的条目
+    # Parse entries
     json_results = parse_entries(input_data, year, publication)
 
-    # 输出结果为 JSON 格式
+    # Write results as JSON
     output_filename = f"{publication}-{year}.json"
     with open(output_filename, 'w', encoding='utf-8') as json_file:
         json.dump(json_results, json_file, ensure_ascii=False, indent=2)
 
-    print(f"数据已保存到 {output_filename}")
+    print(f"Data saved to {output_filename}")
 
 if __name__ == "__main__":
-    # 创建解析器
-    parser = argparse.ArgumentParser(description='将条目转换为JSON格式')
-    parser.add_argument('-f', '--file', type=str, required=True, help='输入条目数据的文件名')
-    parser.add_argument('-y', '--year', type=str, required=True, help='发表年份')
-    parser.add_argument('-p', '--publication', type=str, required=True, help='发表刊物/会议')
+    # Create argument parser
+    parser = argparse.ArgumentParser(description='Convert citation entries to JSON')
+    parser.add_argument('-f', '--file', type=str, required=True, help='Input file with citation entries')
+    parser.add_argument('-y', '--year', type=str, required=True, help='Publication year')
+    parser.add_argument('-p', '--publication', type=str, required=True, help='Publication / venue')
 
-    # 解析命令行参数
+    # Parse command-line arguments
     args = parser.parse_args()
 
-    # 调用主函数
+    # Call main
     main(args.file, args.year, args.publication)

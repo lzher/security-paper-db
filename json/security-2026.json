@@ -290,7 +290,7 @@
   {
     "title": "The Six Developers You'll Meet in Security: Why Secure by Design Needs a Behavioral Playbook",
     "abstract": "The Secure by Design movement has advanced security by shifting responsibility from individual developers to the systems they use. However, it assumes developers will respond uniformly to secure defaults and guardrails. They don't.Using the COM-B behavioral model, which analyzes behavior through Capability, Opportunity, and Motivation, and synthesizing empirical research on developer security practices, I identified six developer personas reflecting fundamentally different patterns of security engagement. A developer skeptical about security's ROI requires a different intervention than one who is enthusiastic but lacks organizational support, or one who actively resists security processes.This talk introduces the SECUR-E framework (Skeptic, Enthusiast, Compliant, Unaware, Resistant, Embedded) and explains why recognizing behavioral diversity is essential for Secure by Design to succeed. When organizations approach developer security as a behavioral design challenge rather than a compliance issue, they can tailor interventions to the actual barriers of each developer type.",
-    "author": "无作者信息",
+    "author": "No author info",
     "year": "2026",
     "publication": "security",
     "link": "https://www.usenix.org/conference/usenixsecurity26/presentation/vargas",
@@ -299,7 +299,7 @@
   {
     "title": "Broken Promises: Who's Accountable When VPNs Fail?",
     "abstract": "Systematic research across five years, encompassing over a thousand users, nine VPN providers, and hundreds of desktop and mobile apps, reveals that VPNs routinely fail the users who depend on them most. For example:Kill switches leak real IP addresses during tunnel failuresDNS queries escape the tunnel, exposing browsing activity to ISPs and adversaries,VPN apps transmit cleartext traffic, deliver configuration files unencrypted, and exfiltrate advertising IDs for cross-app tracking.These failures are not bugs but the predictable consequence of unregulated markets, misaligned incentives, and app stores that substitute self-reported safety claims and paid verification badges for independent auditing.",
-    "author": "无作者信息",
+    "author": "No author info",
     "year": "2026",
     "publication": "security",
     "link": "https://www.usenix.org/conference/usenixsecurity26/presentation/ensafi",
@@ -308,7 +308,7 @@
   {
     "title": "Youth Digital Immersion: Cyber Readiness Builds Mental Health Resilience",
     "abstract": "Seventy percent of youth report negative online experiences annually, yet most interventions still rely on restriction, approaches that fail to reflect how young people actually navigate digital environments.Drawing on a systematic review of 52+ studies and survey data from 1,869 students across four countries, I developed a Youth Mental Health Risk Assessment Framework mapping how usage patterns, individual characteristics, and environmental context shape online harm—and how awareness functions as a measurable protective factor.\nEffective intervention means meeting youth where they are. Approaches that match how young people actually learn, gamification chief among them, are central to translating research into practice.New developments include a prototype ML model identifying structured risk signals and connections with a gamified cybersecurity learning system built by HackerRangers for school deployment.Ultimately, individualized digital readiness coupled with innovative learning approaches empowers youth to be capable digital citizens.",
-    "author": "无作者信息",
+    "author": "No author info",
     "year": "2026",
     "publication": "security",
     "link": "https://www.usenix.org/conference/usenixsecurity26/presentation/chaudhuri",
@@ -605,7 +605,7 @@
   {
     "title": "Verifiable Elections—Now Is the Time",
     "abstract": "We have a crisis of confidence in elections today in the U.S. and in many parts of the world.  Voters are asked to \"trust the process\" without being given direct evidence that their votes have been counted correctly.  We can do better!Technology has existed for over four decades that allows voters to independently verify that their votes have been accurately counted – without having to trust any election software, hardware, or personnel.  This technology is now mature, practical, easy to use, and has been deployed in public elections.This talk will describe what it means for an election to be publicly verifiable, provide a high-level view of how these systems work, and reflect on lessons learned from real-world deployments.  It will also discuss how individuals can help drive the adoption of verifiable election technology in their own jurisdictions.",
-    "author": "无作者信息",
+    "author": "No author info",
     "year": "2026",
     "publication": "security",
     "link": "https://www.usenix.org/conference/usenixsecurity26/presentation/benaloh",
@@ -614,7 +614,7 @@
   {
     "title": "If They Can Touch It, They Own It: The Stories We Tell Ourselves About Medical Device Cybersecurity",
     "abstract": "Medical device security differs from traditional security in one important way: when it fails, patient safety can be at risk. Regulators around the world have responded with policies, requirements, and frameworks intended to drive secure-by-design development. However, regulatory frameworks rely heavily on manufacturer risk assessments. As a result, the quality of the underlying security reasoning becomes critical.This talk presents real-world case studies of security decisions shaped by familiar justifications, including \"competitors are doing less,\" \"previous products shipped without incident,\" and \"physical access makes security irrelevant.\" These decisions result in flawed risk management, weak cryptographic designs, and avoidable vulnerabilities. To illustrate how these decisions emerge in practice, each case study describes the technical issue, stakeholder dynamics, and outcome. It also discusses penetration-testing findings, regulatory feedback, and practical remediation approaches.",
-    "author": "无作者信息",
+    "author": "No author info",
     "year": "2026",
     "publication": "security",
     "link": "https://www.usenix.org/conference/usenixsecurity26/presentation/rushanan",
@@ -623,7 +623,7 @@
   {
     "title": "When AI Stops Answering and Starts Acting: Field Notes from Red-Teaming the Agentic Era",
     "abstract": "Every frontier model we have been given access to, hardened ones included, was jailbroken. That was tolerable when the worst outcome was a bad answer. It no longer is: AI agents act, and we now see sessions where every individual step passes policy while the session as a whole is the attack. Drawing on daily red-teaming of frontier models and Korea's national AI red-team programs, this talk walks through what the field actually looks like: the lethal trifecta showing up in production agents, MCP as a shared supply-chain attack surface, attacks extending past text into pixels, sound, and robots, and why the economics structurally favor the attacker. On defense, I cover why single-wall guardrails provably cannot hold and what works instead: per-action zero trust in a defense-in-depth lattice. I close with evidence that safety does not transfer across languages and countries, and a replicable public-private model for independent adversarial testing.",
-    "author": "无作者信息",
+    "author": "No author info",
     "year": "2026",
     "publication": "security",
     "link": "https://www.usenix.org/conference/usenixsecurity26/presentation/yu-sangyoon",
@@ -920,7 +920,7 @@
   {
     "title": "Improving Safety with Privacy: An Exploration of Privacy-Enhancing Safety Guardrails for Cloud Inference",
     "abstract": "Cloud AI systems face two obligations that are often framed as a tradeoff. Providers need to prevent misuse and investigate failures, while users and enterprises need assurances on how their data is stored, accessed, and processed. This framing assumes that safety requires broad visibility into user data and that privacy requires giving up meaningful safeguards.This talk argues that privacy-enhancing infrastructure can improve both. We will explore how encryption, confidential computing, remote attestation, and other technologies can provide strong technical guarantees about how data is accessed and processed. These mechanisms can support strong safety guardrails without making routine human access the default. They provide stronger, auditable guarantees than from policy alone. We will also present a number of challenges with these architectures, including trust boundaries, operational tradeoffs, appeals, incidents, and software updates.This is an open area of exploration and we are actively seeking to work with the community to set the standards for how responsible AI can be built.",
-    "author": "无作者信息",
+    "author": "No author info",
     "year": "2026",
     "publication": "security",
     "link": "https://www.usenix.org/conference/usenixsecurity26/presentation/tetali",
@@ -929,7 +929,7 @@
   {
     "title": "Detecting Security Posture Drift in AI-Driven Software Development via Continuous Threat Modeling",
     "abstract": "AI-assisted software development is accelerating how quickly systems are designed, modified, and deployed. While modern security tooling can identify vulnerabilities, misconfigurations, and policy violations, it often struggles to answer a more fundamental question: does the deployed system still reflect the intended security posture?This talk introduces an approach for automatically deriving threat models from code, infrastructure, and configuration artifacts and tracking their evolution over time. Rather than focusing on code diffs, the approach computes threat model diffs to detect security intent drift, including changes to attack surfaces, trust boundaries, privilege relationships, and sensitive data flows. Through real-world examples of AI-assisted infrastructure changes, I show how security-relevant behavior can emerge without introducing traditional vulnerabilities, and how threat model differencing can surface these risks. The result is a practical workflow for maintaining security oversight in development environments where code changes faster than humans can review it.",
-    "author": "无作者信息",
+    "author": "No author info",
     "year": "2026",
     "publication": "security",
     "link": "https://www.usenix.org/conference/usenixsecurity26/presentation/ravindra",
@@ -1514,7 +1514,7 @@
   {
     "title": "When Truth Is Undefined: Why LLM Evaluation Breaks Down in Practice",
     "abstract": "Most LLM evaluation pipelines quietly assume something we rarely have in production: a stable ground truth. Benchmarks treat correctness as singular. Human annotation treats disagreement as noise. Metrics assume yesterday's distribution still represents today's reality. In practice, these assumptions often fail. Real-world deployments operate in environments where multiple answers may be valid, labels evolve faster than evaluation datasets, and models that improve on benchmarks can still regress in the decisions they influence.This talk draws from production LLM evaluation workflows to examine recurring failure modes: annotator disagreement misinterpreted as model error, metric drift mistaken for model regression, benchmark overfitting presented as progress, and evaluations that lose meaning as tasks, users, and environments evolve.Rather than proposing another benchmark, we argue that evaluation should be treated as decision-making under uncertainty. We present practical patterns that help organizations assess model quality when ground truth is incomplete, contested, or constantly changing.",
-    "author": "无作者信息",
+    "author": "No author info",
     "year": "2026",
     "publication": "security",
     "link": "https://www.usenix.org/conference/usenixsecurity26/presentation/vinay",
@@ -1523,7 +1523,7 @@
   {
     "title": "Breaking the Lethal Trifecta: Secure Agentic Computing via Causal Isolation Architecture",
     "abstract": "Most LLM agents over private data have a dangerous shape: the same model reads untrusted instructions, sees sensitive context, and speaks to the outside world. It is like handing a press secretary every private email, incident note, and salary spreadsheet, then hoping a policy memo keeps secrets safe.Causal Isolation Architecture treats leakage as a systems design failure, not a prompt-writing failure. It splits the lethal trifecta across isolated components, passes only typed abstractions across boundaries, and uses a rule-of-two release judge to preserve useful private-derived guidance while stripping exact facts based on requester trust and source sensitivity.The key lesson: safety without utility becomes a refusal machine. In our bounded real-model matrix, claim-eligible OpenAI and Anthropic rows showed 0.0% observed secure-path leakage with 83-100% measured utility; matching single-agent baselines leaked private facts. The talk shows the demo, tradeoffs, and limits.",
-    "author": "无作者信息",
+    "author": "No author info",
     "year": "2026",
     "publication": "security",
     "link": "https://www.usenix.org/conference/usenixsecurity26/presentation/tsao",
@@ -1820,7 +1820,7 @@
   {
     "title": "How Can We Have Private Access to Intelligence?",
     "abstract": "Our interactions with AI models are getting more intimate. It started out with chat, where we voluntarily shared specifics. Now agents are always on and always listening. Today, all context flows through cloud servers in plaintext, accessible to model providers, hackers, and governments. Digital privacy now effectively means protecting your brain.This talk examines the paths to private AI. Fully homomorphic encryption offers mathematical elegance but remains impractical for frontier-scale inference. However, secure hardware primitives are practical today and will take us very far in accomplishing the goal of building a verifiably private infrastructure for AI. Based on lessons from deploying confidential inference serving billions of tokens daily, I'll chart why this matters now, and how secure hardware, combined with transparency logs, and open-source verification, can make private AI the default.",
-    "author": "无作者信息",
+    "author": "No author info",
     "year": "2026",
     "publication": "security",
     "link": "https://www.usenix.org/conference/usenixsecurity26/presentation/verma",
@@ -1829,7 +1829,7 @@
   {
     "title": "Cryptography at Scale: Building a Practical Cryptographic Inventory for Risk, Compliance, and Post‑Quantum Readiness",
     "abstract": "Large organizations depend on cryptography for security and compliance with existing standards yet often lack a reliable understanding of where cryptographic assets actually exist. \"Assets\", like, certificates, keys, algorithms, and protocols are scattered across source code, network traffic, infrastructure, and third‑party systems, frequently managed by different teams. This lack of visibility makes it difficult to assess cryptographic risk and create a well-informed plan to migrate to newer quantum-resistant algorithms. Post-quantum readiness largely depends on what we can observe – we cannot fix cryptography that we cannot see. This talk presents XIPHER, a scalable approach to cryptographic inventory. We discuss XIPHER as a methodology and a suite of tools that can build scalable inventory of cryptographic assets to help with current and future compliance with encryption standards.",
-    "author": "无作者信息",
+    "author": "No author info",
     "year": "2026",
     "publication": "security",
     "link": "https://www.usenix.org/conference/usenixsecurity26/presentation/dev",
@@ -1838,7 +1838,7 @@
   {
     "title": "What Is a PUF and Why Might You Need One?",
     "abstract": "How does a chip prove its identity? As networked IoT devices and AI clusters increasingly handle and transmit sensitive data, strong device authentication has become more central to commodity hardware design. Physical Unclonable Functions (PUFs) are one way of providing unique device identifiers, leveraging natural variations in the manufacturing process to create a \"silicon fingerprint.\" By tracing PUFs from their origins in smart card security to their emerging role in data centre silicon, I will explain what PUFs uniquely offer and why these properties matter: from device physics, to attacks on OTP memory and implementation challenges.",
-    "author": "无作者信息",
+    "author": "No author info",
     "year": "2026",
     "publication": "security",
     "link": "https://www.usenix.org/conference/usenixsecurity26/presentation/egan",
@@ -2171,7 +2171,7 @@
   {
     "title": "Red-Teaming for Scraping",
     "abstract": "Scraping has evolved from a nuisance into a sophisticated, economically motivated threat to user privacy and platform integrity. Most organizations rely on reactive rate-limiting and passive monitoring defenses routinely bypassed by well-resourced attackers.\nThis talk presents a different approach: proactively attacking your own platform through a dedicated Scraping Red Team program. We introduce adversary economics as the primary defensive metric such as, the attacker's cost-per-record. When that number is low, your defenses are failing regardless of what your dashboards say.\nDrawing on real operational experience, we walk through engagement design, privacy-aware data handling, structured vulnerability reporting, and validated remediation.",
-    "author": "无作者信息",
+    "author": "No author info",
     "year": "2026",
     "publication": "security",
     "link": "https://www.usenix.org/conference/usenixsecurity26/presentation/jain",
@@ -2180,7 +2180,7 @@
   {
     "title": "Security Tools Don't Detect Attacks—Humans Do",
     "abstract": "Modern security tools claim to detect attacks, yet in practice they generate signals: alerts, anomalies, and observations. The actual act of detection is performed by human analysts who correlate fragmented evidence, form hypotheses, and reconstruct attack narratives across identities, systems, and time. This distinction exposes a fundamental architectural flaw in modern security operations. Most security infrastructures are designed around alert generation, while the critical work of investigative reasoning remains largely manual.This talk introduces the concept of Inference-Driven Detection, a model that reframes attack detection as a reasoning problem rather than an anomaly-identification problem. Drawing on lessons from large-scale enterprise security environments, it explores why attacks such as credential abuse, privilege escalation, and lateral movement are often discovered through narrative reconstruction rather than isolated alerts. The talk argues that future security systems must move beyond alert-centric architectures and instead support human and AI-assisted investigative reasoning to identify and understand adversarial behavior.",
-    "author": "无作者信息",
+    "author": "No author info",
     "year": "2026",
     "publication": "security",
     "link": "https://www.usenix.org/conference/usenixsecurity26/presentation/brahmkstri",

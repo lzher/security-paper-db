@@ -2,7 +2,7 @@
   {
     "title": "Session details: Keynote Talk I",
     "author": "Katz, Jonathan",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432956",
@@ -20,7 +20,7 @@
   {
     "title": "Session details: Session 1A: Anonymous Routing and Censorship",
     "author": "Levin, Dave",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432957",
@@ -65,7 +65,7 @@
   {
     "title": "Session details: Session 1B: Attacking and Defending ML Systems",
     "author": "Wang, Ting",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432958",
@@ -110,7 +110,7 @@
   {
     "title": "Session details: Session 1C: Binary Analysis/Policy and Access Control",
     "author": "Wang, Fish",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432959",
@@ -155,7 +155,7 @@
   {
     "title": "Session details: Session 1D: Applied Cryptography and Cryptanalysis",
     "author": "Wang, Xiao",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432960",
@@ -200,7 +200,7 @@
   {
     "title": "Session details: Session 1E: Cyberphysical Systems",
     "author": "Saltaformaggio, Brendan",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432961",
@@ -245,7 +245,7 @@
   {
     "title": "Session details: Session 2A: ML and Information Leakage",
     "author": "Kantarcioglu, Murat",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432962",
@@ -290,7 +290,7 @@
   {
     "title": "Session details: Session 2B: Applied Cryptography",
     "author": "Ren, Ling",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432963",
@@ -335,7 +335,7 @@
   {
     "title": "Session details: Session 2C: Browser Security",
     "author": "Kapravelos, Alexandros",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432964",
@@ -380,7 +380,7 @@
   {
     "title": "Session details: Session 2D: Mobile Security",
     "author": "Xiao, Xusheng",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432965",
@@ -425,7 +425,7 @@
   {
     "title": "Session details: Session 2E: Smart Contracts and Cryptocurrencies",
     "author": "Baldimtsi, Foteini",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432966",
@@ -470,7 +470,7 @@
   {
     "title": "Session details: Session 3A: Privacy",
     "author": "Palamidessi, Catuscia",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432967",
@@ -515,7 +515,7 @@
   {
     "title": "Session details: Session 3B: Malware",
     "author": "Cavallaro, Lorenzo",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432968",
@@ -560,7 +560,7 @@
   {
     "title": "Session details: Session 3C: Consensus",
     "author": "Nayak, Kartik",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432969",
@@ -605,7 +605,7 @@
   {
     "title": "Session details: Session 3D: Formal Methods",
     "author": "Garg, Deepak",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432970",
@@ -650,7 +650,7 @@
   {
     "title": "Session details: Session 3E: Fuzzing/Trusted Execution Environments",
     "author": "Bao, Tiffany",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432971",
@@ -695,7 +695,7 @@
   {
     "title": "Session details: Session 4A: Post-Quantum Cryptography",
     "author": "Eldefrawy, Karim",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432972",
@@ -740,7 +740,7 @@
   {
     "title": "Session details: Session 4B: Physical Attacks",
     "author": "Rampazzi, Sara",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432973",
@@ -785,7 +785,7 @@
   {
     "title": "Session details: Session 4C: Kernel Security",
     "author": "van der Kouwe, Erik",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432974",
@@ -830,7 +830,7 @@
   {
     "title": "Session details: Session 4D: Distributed Protocols",
     "author": "Zikas, Vassilis",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432975",
@@ -875,7 +875,7 @@
   {
     "title": "Session details: Session 4E: Network Security",
     "author": "Stock, Ben",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432976",
@@ -920,7 +920,7 @@
   {
     "title": "Session details: Session 5A: User Authentication",
     "author": "Frick, Alisa",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432977",
@@ -965,7 +965,7 @@
   {
     "title": "Session details: Session 5B: Secure Messaging and Key Exchange",
     "author": "Pinkas, Benny",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432978",
@@ -1010,7 +1010,7 @@
   {
     "title": "Session details: Session 5C: Forensics",
     "author": "Caballero, Juan",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432979",
@@ -1055,7 +1055,7 @@
   {
     "title": "Session details: Session 5D: Secure Computation",
     "author": "Gordon, Dov",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432980",
@@ -1100,7 +1100,7 @@
   {
     "title": "Session details: Session 5E: Infrastructure Security",
     "author": "Tiwari, Mohit",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432981",
@@ -1145,7 +1145,7 @@
   {
     "title": "Session details: Session 6A: Signatures",
     "author": "Raykova, Mariana",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432982",
@@ -1190,7 +1190,7 @@
   {
     "title": "Session details: Session 6B: Exploitation and Defenses",
     "author": "Franz, Michael",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432983",
@@ -1235,7 +1235,7 @@
   {
     "title": "Session details: Session 6C: Side Channels",
     "author": "Zhang, Yinqian",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432984",
@@ -1280,7 +1280,7 @@
   {
     "title": "Session details: Session 6D: Web Security",
     "author": "Doupe, Adam",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432985",
@@ -1325,7 +1325,7 @@
   {
     "title": "Session details: Session 6E: Zero Knowledge",
     "author": "Bootle, Jonathan",
-    "abstract": "无摘要",
+    "abstract": "No abstract",
     "year": "2020",
     "publication": "ccs",
     "link": "https://doi.org/10.1145/3432986",

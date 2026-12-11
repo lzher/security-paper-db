@@ -1,34 +1,34 @@
 // https://www.sigsac.org/ccs/CCS2023/tocs/tocs-ccs23.html
-// 初始化结果数组
+// Initialize results array
 const results = [];
 
-// 获取所有h5元素
+// Get all h5 elements
 const h5Elements = document.querySelectorAll('h5');
 
-// 遍历每个h5元素
+// Iterate over each h5 element
 h5Elements.forEach(h5 => {
-    // 提取标题和链接
+    // Extract title and link
     const titleElement = h5.querySelector('a');
-    const title = titleElement ? titleElement.textContent.trim() : '无标题';
+    const title = titleElement ? titleElement.textContent.trim() : 'No title';
     const link = titleElement ? titleElement.href : '';
 
-    // 获取并提取作者
+    // Extract authors
     const nextUl = h5.nextElementSibling;
     let authors = '';
     if (nextUl && nextUl.tagName === 'UL') {
         authors = Array.from(nextUl.children).map(author => author.textContent.trim()).join(', ');
     }
 
-    // 获取摘要
+    // Extract abstract
     const abstracts = [];
     let nextElement = nextUl ? nextUl.nextElementSibling : null;
     while (nextElement && nextElement.tagName === 'P') {
         abstracts.push(nextElement.textContent.trim());
         nextElement = nextElement.nextElementSibling;
     }
-    const abstract = abstracts.join(' '); // 将多个摘要合并为一个字符串
+    const abstract = abstracts.join(' '); // Join abstract paragraphs into one string
 
-    // 构建JSON对象
+    // Build JSON object
     const result = {
         title: title,
         author: authors,
@@ -39,9 +39,9 @@ h5Elements.forEach(h5 => {
         comment: ''
     };
 
-    // 将结果添加到数组中
+    // Append result to array
     results.push(result);
 });
 
-// 打印结果
+// Print results
 console.log(JSON.stringify(results, null, 2));

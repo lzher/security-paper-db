@@ -1,27 +1,27 @@
-// 初始化结果数组
+// Initialize results array
 const results = [];
 
-// 提取所有标题
+// Extract all titles
 const titleElements = document.querySelectorAll('h3 a');
 const titles = Array.from(titleElements).map(titleElement => ({
     title: titleElement.textContent.trim(),
-    link: titleElement.href // 提取链接
+    link: titleElement.href // Extract link
 }));
 
-// 提取所有作者
+// Extract all authors
 const authorElements = document.querySelectorAll('ul.DLauthors');
 const authorsList = Array.from(authorElements).map(authorsElement => {
     return Array.from(authorsElement.children).map(author => author.textContent.trim()).join(', ');
 });
 
-// 提取所有摘要
+// Extract all abstracts
 const abstractElements = document.querySelectorAll('div.DLabstract');
 const abstracts = Array.from(abstractElements).map(abstractElement => abstractElement.textContent.trim());
 
-// 确保所有数组长度一致
+// Use the shortest length so arrays stay aligned
 const maxLength = Math.min(titles.length, authorsList.length, abstracts.length);
 
-// 构建 JSON 对象
+// Build JSON objects
 for (let i = 0; i < maxLength; i++) {
     results.push({
         title: titles[i].title,
@@ -34,5 +34,5 @@ for (let i = 0; i < maxLength; i++) {
     });
 }
 
-// 打印结果
+// Print results
 console.log(JSON.stringify(results, null, 2));

@@ -1,4 +1,4 @@
-# Fill missing abstracts ("无摘要") in a paper JSON using OpenAlex (batch by DOI).
+# Fill missing abstracts ("No abstract") in a paper JSON using OpenAlex (batch by DOI).
 # usage: openalex-abstracts.py file.json
 import sys, json, re, time, requests
 
@@ -13,7 +13,7 @@ d = json.load(open(f, encoding='utf-8'))
 todo = {}
 for x in d:
     m = re.search(r'doi\.org/(10\..+)$', x['link'])
-    if x['abstract'] == '无摘要' and m: todo[m.group(1).lower()] = x
+    if x['abstract'] == 'No abstract' and m: todo[m.group(1).lower()] = x
 dois = list(todo)
 got = 0
 for i in range(0, len(dois), 50):
@@ -32,4 +32,4 @@ for i in range(0, len(dois), 50):
                 todo[k]['abstract'] = rebuild(w['abstract_inverted_index']); got += 1
     time.sleep(0.5)
 json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
-print('filled', got, 'of', len(dois), '; still missing:', sum(x['abstract'] == '无摘要' for x in d))
+print('filled', got, 'of', len(dois), '; still missing:', sum(x['abstract'] == 'No abstract' for x in d))
